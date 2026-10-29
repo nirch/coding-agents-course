@@ -1,0 +1,117 @@
+# Course Manifest v2 (single source of truth for names and decisions)
+
+Update this file in the same change as any rename or decision. All deliverables must match it. Where it differs from `brief.md`, the manifest wins.
+
+## Naming
+
+**Skills** (`.claude/skills/<name>/SKILL.md`): `product`, `dev`, `qa`
+**Subagents** (`.claude/agents/<name>.md`): `plan-reviewer`, `code-reviewer`
+**Hook:** `.githooks/post-commit` → calls `scripts/update-docs.sh`
+**Hook install:** `git config core.hooksPath .githooks`
+**Hook log:** `.git/update-docs.log` (never tracked; view live with `tail -f .git/update-docs.log`)
+**Docs follow-up commit message:** `docs: update for <short-sha>`
+**Working copy repo:** `demo-day-sdlc` (TODO(confirm) name)
+
+## Adoption kit structure
+
+```
+CLAUDE.md
+.claude/
+  skills/product/SKILL.md
+  skills/dev/SKILL.md
+  skills/qa/SKILL.md
+  agents/plan-reviewer.md
+  agents/code-reviewer.md
+.githooks/post-commit
+scripts/update-docs.sh
+docs/
+  README.md          hook-maintained
+  architecture.md    hook-maintained
+  flows/<flow>.md    hook-maintained
+  use-cases.md       human-owned
+  design-brief.md    human-owned
+specs/features/      <timestamp>-<name>.md        (spec, written by /product)
+                     <timestamp>-<name>.plan.md   (plan, written by /dev)
+```
+
+The test baseline (Vitest, Supertest, Playwright configs, test DB scripts) is project-specific and not part of the kit.
+
+## Checkpoint tags
+
+Tag after the hook's docs follow-up commit lands, so each tag includes updated docs.
+
+| Tag | State |
+|---|---|
+| `00-baseline` | Existing Demo Day, untouched (no tests, no CLAUDE.md, no docs) |
+| `01-claude-md` | CLAUDE.md added |
+| `02-docs` | `architecture.md` and `flows/*.md` bootstrapped and reviewed; `use-cases.md` and `design-brief.md` drafted and reviewed |
+| `03-skills` | `product`, `dev`, `qa` added |
+| `04-subagents` | `plan-reviewer`, `code-reviewer` added |
+| `05-hook` | Hook + `update-docs.sh` installed and tested. Infrastructure complete. |
+| `06-test-baseline` | Vitest, Supertest, Playwright, test DB set up; one smoke test per level; commands in CLAUDE.md |
+| `07-feature-spec` | Feature spec (with acceptance criteria and UI contract) written by `/product` |
+| `08-feature-e2e-tests` | E2E tests written by `/qa` (failing, pre-implementation) |
+| `09-feature-plan-reviewed` | Plan file written and revised after `plan-reviewer` |
+| `10-feature-implemented` | Implementation + unit and integration tests, before `code-reviewer` fixes |
+| `11-feature-done` | Review fixes applied, all tests pass, committed, docs follow-up commit present |
+
+Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come from a real rehearsal of the feature. Never create a tag by hand-editing files to fake a stage.
+
+## Placeholders (do not invent; ask)
+
+| Placeholder | Value |
+|---|---|
+| `[APP_NAME]` | Demo Day |
+| `[APP_DESCRIPTION]` | A judging platform for Full-Stack bootcamp demo days, allowing admins to set up events, judges to score team demos on configurable criteria, and viewers to follow results |
+| Roles | admin, judge, viewer |
+| Frontend (existing) | React (Vite) |
+| Backend (existing) | Node.js, Express |
+| Database (existing) | PostgreSQL (local install, no Docker) + Sequelize |
+| `[UNIT_TEST_FRAMEWORK]` | Vitest (changed from Jest) |
+| `[INTEGRATION_TEST_FRAMEWORK]` | Supertest. Owned by `/dev`. |
+| `[E2E_FRAMEWORK]` | Playwright |
+| `[FEATURE]` | unfilled |
+
+## Decisions made
+
+- **Direction:** retrofit. Take the existing Demo Day project and add the agentic SDLC. No scaffold step, no "later stage", no Feature 2, no extra features.
+- **Infrastructure is prebuilt** and reviewed in class (default). The feature cycle is live.
+- **Hook maintains, does not bootstrap:** initial docs come from a separate one-time bootstrap. If `docs/` is missing, the hook logs and skips.
+- **Tests start with the new feature:** existing code is not backfilled. `code-reviewer` checks test coverage of the diff only.
+- **Unit framework:** Vitest (not Jest). Integration: Supertest, owned by `/dev` and written with the unit tests. `/qa` runs all three levels.
+- **Plan storage:** `/dev` saves the plan as a separate file next to its spec: `specs/features/<timestamp>-<name>.plan.md`.
+- **E2E before implementation:** `/product` adds a UI contract (routes and role access, visible labels/messages, key states, assumed test data) to every spec. `/qa` writes Playwright tests against it using role/label locators (`data-testid` only where the contract names it), checks that tests are collected and fail for the expected reason, and after implementation may fix locators only, never assertions (reporting each change). `plan-reviewer` checks the plan against the contract.
+- **Hook log:** `.git/update-docs.log`.
+- **Teaching surface:** terminal.
+- **PostgreSQL:** local install, not Docker. The handout must list it as a prerequisite.
+
+## Open decisions
+
+- **The feature.** Selection criteria: small enough for ~70 minutes; touches an existing flow, so the hook's docs diff shows a change to an existing flow; ideally touches role-based access or another area where a reviewer can catch a real issue.
+- **Docs bootstrap mechanism:** interactive prompt in Claude Code with explore subagents (recommended, better quality, reviewable) vs a headless `update-docs.sh --bootstrap` mode.
+- **Keep `docs/use-cases.md` and `docs/design-brief.md`?** Recommended yes: the `product` skill and the UI contract depend on them. They would be drafted from the existing app and reviewed by the instructor.
+- **Test database strategy** (local PostgreSQL): separate test DB, and how it is created, seeded, and reset for integration and E2E tests.
+- **What is shown live** in the infrastructure tour, if anything (e.g. generating one flow doc).
+- **Working copy name** (`demo-day-sdlc`?).
+- **How students get the kit:** the handout lists the files to copy; the repo at tag `05-hook` is the worked example.
+
+## Discovery questions (answered by the read-only discovery step)
+
+Repo layout (monorepo or separate folders), versions, module system (ESM/CJS, which affects Vitest on the backend), how roles and auth work, Sequelize setup (migrations, seeds), how to run locally, lint setup, existing README or docs, git history state, major flows worth documenting.
+
+## Deliverable status
+
+Order of work. One at a time.
+
+1. [ ] Discovery report (Claude Code, read-only)
+2. [ ] Working copy set up, `00-baseline`
+3. [ ] CLAUDE.md (`01-claude-md`)
+4. [ ] Docs: bootstrap + use-cases + design-brief (`02-docs`)
+5. [ ] Skills (`03-skills`)
+6. [ ] Subagents (`04-subagents`)
+7. [ ] Hook + `update-docs.sh` (`05-hook`)
+8. [ ] Test baseline (`06-test-baseline`)
+9. [ ] Rehearsal of the feature + tags `07`–`11`
+10. [ ] Run sheet
+11. [ ] Student handout
+12. [ ] Slides (intro, transitions, recap)
