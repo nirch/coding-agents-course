@@ -63,7 +63,7 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 |---|---|
 | `[APP_NAME]` | Demo Day |
 | `[APP_DESCRIPTION]` | A judging platform for Full-Stack bootcamp demo days, allowing admins to set up events, judges to score team demos on configurable criteria, and viewers to follow results |
-| Roles | admin, judge, viewer |
+| Roles | admin, judge (viewer: not implemented in the app, may come later) |
 | Frontend (existing) | React (Vite) |
 | Backend (existing) | Node.js, Express |
 | Database (existing) | PostgreSQL (local install, no Docker) + Sequelize |
@@ -84,13 +84,15 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 - **Hook log:** `.git/update-docs.log`.
 - **Teaching surface:** terminal.
 - **PostgreSQL:** local install, not Docker. The handout must list it as a prerequisite.
+- **Node version:** Node 22 (22.12 or later) for the working copy. Vite 8 and the seeder's `require` of uuid 13 need it.
+- **Known limitations of the existing app are documented, not fixed:** the missing event-status transition (nothing moves an event out of `draft`) and the missing role check on the criteria write routes.
 
 ## Open decisions
 
 - **The feature.** Selection criteria: small enough for ~70 minutes; touches an existing flow, so the hook's docs diff shows a change to an existing flow; ideally touches role-based access or another area where a reviewer can catch a real issue.
 - **Docs bootstrap mechanism:** interactive prompt in Claude Code with explore subagents (recommended, better quality, reviewable) vs a headless `update-docs.sh --bootstrap` mode.
 - **Keep `docs/use-cases.md` and `docs/design-brief.md`?** Recommended yes: the `product` skill and the UI contract depend on them. They would be drafted from the existing app and reviewed by the instructor.
-- **Test database strategy** (local PostgreSQL): separate test DB, and how it is created, seeded, and reset for integration and E2E tests.
+- **Test database strategy** (local PostgreSQL): separate test DB, and how it is created, seeded, and reset for integration and E2E tests. Decided at step 8 (`06-test-baseline`). Known inputs: Postgres 14.19, and the local role has `CREATEDB` and superuser.
 - **What is shown live** in the infrastructure tour, if anything (e.g. generating one flow doc).
 - **Working copy name** (`demo-day-sdlc`?).
 - **How students get the kit:** the handout lists the files to copy; the repo at tag `05-hook` is the worked example.
@@ -103,7 +105,7 @@ Repo layout (monorepo or separate folders), versions, module system (ESM/CJS, wh
 
 Order of work. One at a time.
 
-1. [ ] Discovery report (Claude Code, read-only)
+1. [x] Discovery report (Claude Code, read-only)
 2. [ ] Working copy set up, `00-baseline`
 3. [ ] CLAUDE.md (`01-claude-md`)
 4. [ ] Docs: bootstrap + use-cases + design-brief (`02-docs`)
