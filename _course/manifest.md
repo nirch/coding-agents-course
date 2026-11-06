@@ -10,7 +10,7 @@ Update this file in the same change as any rename or decision. All deliverables 
 **Hook install:** `git config core.hooksPath .githooks`
 **Hook log:** `.git/update-docs.log` (never tracked; view live with `tail -f .git/update-docs.log`)
 **Docs follow-up commit message:** `docs: update for <short-sha>`
-**Working copy repo:** `demo-day-sdlc` (TODO(confirm) name)
+**Working copy repo:** `demo-day-sdlc`
 
 ## Adoption kit structure
 
@@ -43,7 +43,7 @@ Tag after the hook's docs follow-up commit lands, so each tag includes updated d
 | Tag | State |
 |---|---|
 | `00-baseline` | Existing Demo Day, untouched (no tests, no CLAUDE.md, no docs) |
-| `01-claude-md` | CLAUDE.md added |
+| `01-claude-md` | ESLint added; CLAUDE.md added (lint command included) |
 | `02-docs` | `architecture.md` and `flows/*.md` bootstrapped and reviewed; `use-cases.md` and `design-brief.md` drafted and reviewed |
 | `03-skills` | `product`, `dev`, `qa` added |
 | `04-subagents` | `plan-reviewer`, `code-reviewer` added |
@@ -84,6 +84,9 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 - **Hook log:** `.git/update-docs.log`.
 - **Teaching surface:** terminal.
 - **PostgreSQL:** local install, not Docker. The handout must list it as a prerequisite.
+- **Working copy name:** `demo-day-sdlc` (confirmed).
+- **Lint:** ESLint will be added to the working copy (the existing app has no linter). The lint command goes into CLAUDE.md. ESLint is added inside `01-claude-md`, in the same step as CLAUDE.md (no separate tag).
+- **Deployment:** not mentioned anywhere (CLAUDE.md, docs, materials). The old Render reference in the deleted CLAUDE.md is ignored.
 - **Node version:** Node 22 (22.12 or later) for the working copy. Vite 8 and the seeder's `require` of uuid 13 need it.
 - **Known limitations of the existing app are documented, not fixed:** the missing event-status transition (nothing moves an event out of `draft`) and the missing role check on the criteria write routes.
 
@@ -94,7 +97,6 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 - **Keep `docs/use-cases.md` and `docs/design-brief.md`?** Recommended yes: the `product` skill and the UI contract depend on them. They would be drafted from the existing app and reviewed by the instructor.
 - **Test database strategy** (local PostgreSQL): separate test DB, and how it is created, seeded, and reset for integration and E2E tests. Decided at step 8 (`06-test-baseline`). Known inputs: Postgres 14.19, and the local role has `CREATEDB` and superuser.
 - **What is shown live** in the infrastructure tour, if anything (e.g. generating one flow doc).
-- **Working copy name** (`demo-day-sdlc`?).
 - **How students get the kit:** the handout lists the files to copy; the repo at tag `05-hook` is the worked example.
 
 ## Discovery questions (answered by the read-only discovery step)
@@ -105,9 +107,9 @@ Repo layout (monorepo or separate folders), versions, module system (ESM/CJS, wh
 
 Order of work. One at a time.
 
-1. [x] Discovery report (Claude Code, read-only)
+1. [x] Discovery report (Claude Code, read-only): `_course/discovery-report.md`
 2. [ ] Working copy set up, `00-baseline`
-3. [ ] CLAUDE.md (`01-claude-md`)
+3. [ ] ESLint + CLAUDE.md (`01-claude-md`)
 4. [ ] Docs: bootstrap + use-cases + design-brief (`02-docs`)
 5. [ ] Skills (`03-skills`)
 6. [ ] Subagents (`04-subagents`)
