@@ -28,7 +28,6 @@ docs/
   README.md          hook-maintained
   architecture.md    hook-maintained
   flows/<flow>.md    hook-maintained
-  use-cases.md       human-owned
   design-brief.md    human-owned
 specs/features/      <timestamp>-<name>.md        (spec, written by /product)
                      <timestamp>-<name>.plan.md   (plan, written by /dev)
@@ -44,7 +43,7 @@ Tag after the hook's docs follow-up commit lands, so each tag includes updated d
 |---|---|
 | `00-baseline` | Existing Demo Day, untouched (no tests, no CLAUDE.md, no docs) |
 | `01-claude-md` | ESLint added; CLAUDE.md added (lint command included) |
-| `02-docs` | `architecture.md` and `flows/*.md` bootstrapped and reviewed; `use-cases.md` and `design-brief.md` drafted and reviewed |
+| `02-docs` | `architecture.md` and `flows/*.md` bootstrapped and reviewed; `design-brief.md` drafted and reviewed |
 | `03-skills` | `product`, `dev`, `qa` added |
 | `04-subagents` | `plan-reviewer`, `code-reviewer` added |
 | `05-hook` | Hook + `update-docs.sh` installed and tested. Infrastructure complete. |
@@ -88,13 +87,13 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 - **Lint:** ESLint will be added to the working copy (the existing app has no linter). The lint command goes into CLAUDE.md. ESLint is added inside `01-claude-md`, in the same step as CLAUDE.md (no separate tag).
 - **Deployment:** not mentioned anywhere (CLAUDE.md, docs, materials). The old Render reference in the deleted CLAUDE.md is ignored.
 - **Node version:** Node 22 (22.12 or later) for the working copy. Vite 8 and the seeder's `require` of uuid 13 need it.
+- **No `docs/use-cases.md`.** It would only restate the flow docs (drafted from the same code, never updated by the hook, so it would drift). `product` reads `docs/flows/*.md` and `docs/design-brief.md` instead. `docs/design-brief.md` stays: human-owned, drafted from the existing UI and reviewed by the instructor.
 - **Known limitations of the existing app are documented, not fixed:** the missing event-status transition (nothing moves an event out of `draft`) and the missing role check on the criteria write routes.
 
 ## Open decisions
 
 - **The feature.** Selection criteria: small enough for ~70 minutes; touches an existing flow, so the hook's docs diff shows a change to an existing flow; ideally touches role-based access or another area where a reviewer can catch a real issue.
 - **Docs bootstrap mechanism:** interactive prompt in Claude Code with explore subagents (recommended, better quality, reviewable) vs a headless `update-docs.sh --bootstrap` mode.
-- **Keep `docs/use-cases.md` and `docs/design-brief.md`?** Recommended yes: the `product` skill and the UI contract depend on them. They would be drafted from the existing app and reviewed by the instructor.
 - **Test database strategy** (local PostgreSQL): separate test DB, and how it is created, seeded, and reset for integration and E2E tests. Decided at step 8 (`06-test-baseline`). Known inputs: Postgres 14.19, and the local role has `CREATEDB` and superuser.
 - **What is shown live** in the infrastructure tour, if anything (e.g. generating one flow doc).
 - **How students get the kit:** the handout lists the files to copy; the repo at tag `05-hook` is the worked example.
@@ -110,7 +109,7 @@ Order of work. One at a time.
 1. [x] Discovery report (Claude Code, read-only): `_course/discovery-report.md`
 2. [x] Working copy set up, `00-baseline`
 3. [x] ESLint + CLAUDE.md (`01-claude-md`)
-4. [ ] Docs: bootstrap + use-cases + design-brief (`02-docs`)
+4. [ ] Docs: bootstrap + design-brief (`02-docs`)
 5. [ ] Skills (`03-skills`)
 6. [ ] Subagents (`04-subagents`)
 7. [ ] Hook + `update-docs.sh` (`05-hook`)

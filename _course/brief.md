@@ -51,8 +51,8 @@ Show Demo Day as it is: working app, no CLAUDE.md, no docs, no tests. State what
 
 For each file, explain why each instruction is there, what it prevents, and what students would customize for their team.
 
-1. **CLAUDE.md** (~10): lean, points to `/docs`, the design brief, the use cases, and the skills. The marked `## Stack` section is what students change.
-2. **`/docs`** (~15): `architecture.md` and `flows/*.md` bootstrapped by a one-time pass over the existing codebase, plus the human-owned `use-cases.md` and `design-brief.md`. Show that CLAUDE.md and the `/dev` skill reference them. Stress reviewing generated docs, because wrong docs mislead every later agent.
+1. **CLAUDE.md** (~10): lean, points to `/docs`, the design brief, and the skills. The marked `## Stack` section is what students change.
+2. **`/docs`** (~15): `architecture.md` and `flows/*.md` bootstrapped by a one-time pass over the existing codebase, plus the human-owned `design-brief.md`. Show that CLAUDE.md and the `/dev` skill reference them. Stress reviewing generated docs, because wrong docs mislead every later agent.
 3. **Skills** (~20): `product`, `dev`, `qa`.
 4. **Subagents** (~10): `plan-reviewer`, `code-reviewer`.
 5. **Hook** (~15): the post-commit hook and `scripts/update-docs.sh`. State in one sentence why it's a git hook rather than a Claude Code hook: it catches every commit, not just Claude's. It maintains docs; it does not create them from nothing.
@@ -98,7 +98,6 @@ docs/
   README.md          # index of docs; maintained by hook
   architecture.md    # maintained by hook
   flows/<flow>.md    # one file per major flow; maintained by hook
-  use-cases.md       # human-owned; hook never edits
   design-brief.md    # human-owned; hook never edits
 specs/
   features/
@@ -112,7 +111,7 @@ The test baseline (configs, scripts) is project-specific and not part of the kit
 
 | Skill | Responsibility | Output |
 |---|---|---|
-| `product` | Turns a feature request into a spec with user stories, acceptance criteria, and a UI contract, based on `docs/use-cases.md` and `docs/design-brief.md`. | `specs/features/<timestamp>-<name>.md` |
+| `product` | Turns a feature request into a spec with user stories, acceptance criteria, and a UI contract, based on `docs/flows/*.md` and `docs/design-brief.md`. | `specs/features/<timestamp>-<name>.md` |
 | `dev` | Reads the spec, `/docs`, and the design brief. Plans the feature, then implements it and writes unit tests (Vitest) and integration tests (Supertest). | A plan file `specs/features/<timestamp>-<name>.plan.md`, plus code, unit tests, and integration tests |
 | `qa` | Builds Playwright E2E tests from the acceptance criteria and UI contract before implementation (role/label locators; `data-testid` only where the contract names it), then runs all tests and reports results. After implementation it may fix locators only, never assertions. | E2E tests and a test report |
 
@@ -144,17 +143,17 @@ Written by `/product` so that `/qa` can write E2E tests before the pages exist. 
 - **Installation:** the hook lives in `.githooks/post-commit` and is installed with `git config core.hooksPath .githooks`. This is required because git hooks aren't versioned, and it must be documented in the README and the handout.
 - **Runs in the background:** it calls `scripts/update-docs.sh` with `nohup` so the terminal isn't blocked, and writes output to `.git/update-docs.log` (never tracked). It can be shown in class with `tail -f .git/update-docs.log`.
 - **Maintains, does not bootstrap:** the script passes the commit's diff to `claude -p`, which updates only the hook-maintained docs. If `docs/` does not exist yet, it logs and skips. Initial docs come from the one-time bootstrap.
-- **Tool restriction:** headless Claude may edit files under `docs/` only, excluding `use-cases.md` and `design-brief.md`.
+- **Tool restriction:** headless Claude may edit files under `docs/` only, excluding `design-brief.md`.
 - **Output:** the result is a separate follow-up commit, `docs: update for <short-sha>`.
 - **Recursion guard:** the hook skips commits whose message starts with `docs:` and commits that only touch `docs/`.
 
 ### Docs bootstrap (one-time)
 
-A one-time pass over the existing codebase that creates `docs/architecture.md`, `docs/flows/*.md`, and `docs/README.md`. The human-owned `use-cases.md` and `design-brief.md` are drafted from the existing app and reviewed by the instructor. The exact mechanism is an open decision. The output must be reviewed by a human before it is committed.
+A one-time pass over the existing codebase that creates `docs/architecture.md`, `docs/flows/*.md`, and `docs/README.md`. The human-owned `design-brief.md` is drafted from the existing app and reviewed by the instructor. The exact mechanism is an open decision. The output must be reviewed by a human before it is committed.
 
 ### CLAUDE.md
 
-- **A full default that stays lean:** it points to `/docs`, the design brief, the use cases, and the skills rather than duplicating their content.
+- **A full default that stays lean:** it points to `/docs`, the design brief, and the skills rather than duplicating their content.
 - **Clearly marked stack section:** a `## Stack` section, with a comment telling students to customize it.
 - **Includes:** project overview, commands (run, test, lint), conventions, the SDLC workflow (which skill when), git and commit rules, and the rule that existing code is not backfilled with tests while new and changed code is.
 
@@ -168,16 +167,15 @@ Prepare a tag for each step so the demo can recover when an agent stalls or goes
 
 1. **Adoption kit files:** CLAUDE.md, the 3 skills, the 2 subagents, the post-commit hook and `update-docs.sh`, the `/docs` skeleton, and `specs/`, applied to the Demo Day working copy.
 2. **Discovery report:** read-only analysis of the existing project that drives everything else.
-3. **Use-case doc:** `docs/use-cases.md`, with use cases per user role.
-4. **Design brief:** `docs/design-brief.md`.
-5. **Test baseline:** Vitest, Supertest, Playwright, and test database setup.
-6. **Run sheet:** for each step, it lists:
+3. **Design brief:** `docs/design-brief.md`.
+4. **Test baseline:** Vitest, Supertest, Playwright, and test database setup.
+5. **Run sheet:** for each step, it lists:
    - timing
    - the exact prompt to type
    - the expected output
    - the checkpoint tag to fall back to
    - what to point out to students
-7. **Slides:** only for the intro, the transitions between segments, and the recap.
+6. **Slides:** only for the intro, the transitions between segments, and the recap.
 8. **Student handout:** covers how to adopt the kit on their own repo (including `core.hooksPath`), what each component does, how to adapt it to their stack, and the SDLC workflow cheat sheet.
 
 ## Working Setup
@@ -188,7 +186,7 @@ Prepare a tag for each step so the demo can recover when an agent stalls or goes
 
 ## Open Decisions
 
-See the manifest for the current list. Summary: the feature, the docs bootstrap mechanism, whether `use-cases.md` and `design-brief.md` stay, the test database strategy, which infrastructure pieces (if any) are shown live, and the working copy's name.
+See the manifest for the current list. Summary: the feature, the docs bootstrap mechanism, the test database strategy, which infrastructure pieces (if any) are shown live, and the working copy's name.
 
 ## Guidelines for Generated Materials
 
