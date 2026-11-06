@@ -108,7 +108,7 @@ Repo layout (monorepo or separate folders), versions, module system (ESM/CJS, wh
 Order of work. One at a time.
 
 1. [x] Discovery report (Claude Code, read-only): `_course/discovery-report.md`
-2. [ ] Working copy set up, `00-baseline`
+2. [x] Working copy set up, `00-baseline`
 3. [ ] ESLint + CLAUDE.md (`01-claude-md`)
 4. [ ] Docs: bootstrap + use-cases + design-brief (`02-docs`)
 5. [ ] Skills (`03-skills`)
