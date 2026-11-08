@@ -95,6 +95,7 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 
 - **The feature.** Selection criteria: small enough for ~70 minutes; touches an existing flow, so the hook's docs diff shows a change to an existing flow; ideally touches role-based access or another area where a reviewer can catch a real issue.
 - **Test database strategy** (local PostgreSQL): separate test DB, and how it is created, seeded, and reset for integration and E2E tests. Decided at step 8 (`06-test-baseline`). Known inputs: Postgres 14.19, and the local role has `CREATEDB` and superuser.
+- **CLAUDE.md update at `06-test-baseline`** (`demo-day-sdlc/CLAUDE.md`, same commit as the Vitest setup; do not edit earlier): (1) tech stack Testing row names both runners plus Playwright; (2) commands section lists one test command per package plus the E2E command, and drops the "No tests found" note once smoke tests exist; (3) testing policy covers client tests (Vitest) as well as server (Jest + Supertest in `server/src/__tests__/`). Client test location is decided at step 8.
 - **What is shown live** in the infrastructure tour, if anything (e.g. generating one flow doc).
 - **How students get the kit:** the handout lists the files to copy; the repo at tag `05-hook` is the worked example.
 
