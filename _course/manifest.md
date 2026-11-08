@@ -89,6 +89,9 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 - **Node version:** Node 22 (22.12 or later) for the working copy. Vite 8 and the seeder's `require` of uuid 13 need it.
 - **Docs bootstrap mechanism:** an interactive prompt in Claude Code with explore subagents (one per flow), reviewed by the instructor before commit. Not a headless `update-docs.sh --bootstrap` mode, so the hook stays maintain-only. `docs/design-brief.md` was drafted by a second prompt. The old reference material used for it is kept outside the repo and is not committed.
 - **No `docs/use-cases.md`.** It would only restate the flow docs (drafted from the same code, never updated by the hook, so it would drift). `product` reads `docs/flows/*.md` and `docs/design-brief.md` instead. `docs/design-brief.md` stays: human-owned, drafted from the existing UI and reviewed by the instructor.
+- **Subagent invocation:** the human or main session invokes `plan-reviewer` and `code-reviewer` explicitly. The `dev` skill does not call them (the `03-skills` files stay unchanged). `CLAUDE.md`'s SDLC workflow section gets one line per reviewer, added in `04-subagents`.
+- **Subagent tools and model:** both are read-only. `plan-reviewer`: `Read, Grep, Glob`. `code-reviewer`: `Read, Grep, Glob, Bash` (Bash limited by its prompt to `git diff`, `git status`, `git log`). `model` unset (inherits).
+- **Subagent output formats:** `plan-reviewer` returns `Verdict: approve | revise` plus numbered issues (plan section, problem, violated reference). `code-reviewer` returns findings grouped Critical / Major / Minor (`file:line`, problem, suggested fix), then a plan-alignment note and a test-coverage note.
 - **Known limitations of the existing app are documented, not fixed:** the missing event-status transition (nothing moves an event out of `draft`) and the missing role check on the criteria write routes.
 
 ## Open decisions
@@ -112,7 +115,7 @@ Order of work. One at a time.
 3. [x] ESLint + CLAUDE.md (`01-claude-md`)
 4. [x] Docs: bootstrap + design-brief (`02-docs`)
 5. [x] Skills (`03-skills`)
-6. [ ] Subagents (`04-subagents`)
+6. [x] Subagents (`04-subagents`)
 7. [ ] Hook + `update-docs.sh` (`05-hook`)
 8. [ ] Test baseline (`06-test-baseline`)
 9. [ ] Rehearsal of the feature + tags `07`–`11`
