@@ -33,7 +33,7 @@ specs/features/      <timestamp>-<name>.md        (spec, written by /product)
                      <timestamp>-<name>.plan.md   (plan, written by /dev)
 ```
 
-The test baseline (Vitest, Supertest, Playwright configs, test DB scripts) is project-specific and not part of the kit.
+The test baseline (Jest, Vitest, Supertest, Playwright configs, test DB scripts) is project-specific and not part of the kit.
 
 ## Checkpoint tags
 
@@ -47,7 +47,7 @@ Tag after the hook's docs follow-up commit lands, so each tag includes updated d
 | `03-skills` | `product`, `dev`, `qa` added |
 | `04-subagents` | `plan-reviewer`, `code-reviewer` added |
 | `05-hook` | Hook + `update-docs.sh` installed and tested. Infrastructure complete. |
-| `06-test-baseline` | Vitest, Supertest, Playwright, test DB set up; one smoke test per level; commands in CLAUDE.md |
+| `06-test-baseline` | Jest (server, already installed), Vitest (client, added), Supertest, Playwright, test DB set up; one smoke test per level; commands in CLAUDE.md |
 | `07-feature-spec` | Feature spec (with acceptance criteria and UI contract) written by `/product` |
 | `08-feature-e2e-tests` | E2E tests written by `/qa` (failing, pre-implementation) |
 | `09-feature-plan-reviewed` | Plan file written and revised after `plan-reviewer` |
@@ -66,7 +66,7 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 | Frontend (existing) | React (Vite) |
 | Backend (existing) | Node.js, Express |
 | Database (existing) | PostgreSQL (local install, no Docker) + Sequelize |
-| `[UNIT_TEST_FRAMEWORK]` | Vitest (changed from Jest) |
+| `[UNIT_TEST_FRAMEWORK]` | Server: Jest (CommonJS). Client: Vitest (Vite). |
 | `[INTEGRATION_TEST_FRAMEWORK]` | Supertest. Owned by `/dev`. |
 | `[E2E_FRAMEWORK]` | Playwright |
 | `[FEATURE]` | unfilled |
@@ -77,7 +77,7 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 - **Infrastructure is prebuilt** and reviewed in class (default). The feature cycle is live.
 - **Hook maintains, does not bootstrap:** initial docs come from a separate one-time bootstrap. If `docs/` is missing, the hook logs and skips.
 - **Tests start with the new feature:** existing code is not backfilled. `code-reviewer` checks test coverage of the diff only.
-- **Unit framework:** Vitest (not Jest). Integration: Supertest, owned by `/dev` and written with the unit tests. `/qa` runs all three levels.
+- **Unit frameworks:** two runners. Server: Jest (the server is CommonJS, and Vitest's `vi.mock` does not intercept `require()`, so refactoring to ESM just for Vitest is not justified; Jest 30 is already in `server/package.json`). Client: Vitest (reuses the Vite config; Jest on a Vite client needs transform and `import.meta.env` workarounds). `dev` and `qa` skills stay framework-agnostic: they use the frameworks and commands listed in CLAUDE.md, and CLAUDE.md lists one test command per package. The handout explains why there are two runners. Integration: Supertest, owned by `/dev` and written with the unit tests. `/qa` runs all three levels.
 - **Plan storage:** `/dev` saves the plan as a separate file next to its spec: `specs/features/<timestamp>-<name>.plan.md`.
 - **E2E before implementation:** `/product` adds a UI contract (routes and role access, visible labels/messages, key states, assumed test data) to every spec. `/qa` writes Playwright tests against it using role/label locators (`data-testid` only where the contract names it), checks that tests are collected and fail for the expected reason, and after implementation may fix locators only, never assertions (reporting each change). `plan-reviewer` checks the plan against the contract.
 - **Hook log:** `.git/update-docs.log`.
