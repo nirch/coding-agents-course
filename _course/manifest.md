@@ -111,7 +111,7 @@ Order of work. One at a time.
 2. [x] Working copy set up, `00-baseline`
 3. [x] ESLint + CLAUDE.md (`01-claude-md`)
 4. [x] Docs: bootstrap + design-brief (`02-docs`)
-5. [ ] Skills (`03-skills`)
+5. [x] Skills (`03-skills`)
 6. [ ] Subagents (`04-subagents`)
 7. [ ] Hook + `update-docs.sh` (`05-hook`)
 8. [ ] Test baseline (`06-test-baseline`)
