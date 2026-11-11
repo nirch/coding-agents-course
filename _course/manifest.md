@@ -76,6 +76,9 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 - **Direction:** retrofit. Take the existing Demo Day project and add the agentic SDLC. No scaffold step, no "later stage", no Feature 2, no extra features.
 - **Infrastructure is prebuilt** and reviewed in class (default). The feature cycle is live.
 - **Hook maintains, does not bootstrap:** initial docs come from a separate one-time bootstrap. If `docs/` is missing, the hook logs and skips.
+- **Hook may create new flow docs:** maintenance includes creating a new `docs/flows/<name>.md` when a commit introduces a flow no existing flow doc covers. Per changed area the headless Claude decides: update an existing doc, create a new flow doc, or no change (refactors, tests, config, styling, small tweaks). It prefers updating over creating, follows the structure and naming of existing flow docs, and must add any new flow doc to the index in `docs/README.md`. It may update `architecture.md` if the overall structure changed. Single `claude -p` call, no separate classification step.
+- **Hook model and timeout:** `claude -p` runs with the model unset (inherits the default). The call is wrapped in a timeout (default 300 seconds, overridable through an environment variable); on timeout the script logs it and exits without committing. Portable implementation: `timeout`/`gtimeout` if present, otherwise a shell watchdog (macOS has no `timeout` by default).
+- **Hook safety layers:** headless Claude gets Read, Grep, Glob, and Edit/Write under `docs/` only, no Bash. The prompt forbids touching `docs/design-brief.md`, and the script also restores it after the call and stages `docs/` without it.
 - **Tests start with the new feature:** existing code is not backfilled. `code-reviewer` checks test coverage of the diff only.
 - **Unit frameworks:** two runners. Server: Jest (the server is CommonJS, and Vitest's `vi.mock` does not intercept `require()`, so refactoring to ESM just for Vitest is not justified; Jest 30 is already in `server/package.json`). Client: Vitest (reuses the Vite config; Jest on a Vite client needs transform and `import.meta.env` workarounds). `dev` and `qa` skills stay framework-agnostic: they use the frameworks and commands listed in CLAUDE.md, and CLAUDE.md lists one test command per package. The handout explains why there are two runners. Integration: Supertest, owned by `/dev` and written with the unit tests. `/qa` runs all three levels.
 - **Plan storage:** `/dev` saves the plan as a separate file next to its spec: `specs/features/<timestamp>-<name>.plan.md`.
@@ -116,7 +119,7 @@ Order of work. One at a time.
 4. [x] Docs: bootstrap + design-brief (`02-docs`)
 5. [x] Skills (`03-skills`)
 6. [x] Subagents (`04-subagents`)
-7. [ ] Hook + `update-docs.sh` (`05-hook`)
+7. [x] Hook + `update-docs.sh` (`05-hook`)
 8. [ ] Test baseline (`06-test-baseline`)
 9. [ ] Rehearsal of the feature + tags `07`–`11`
 10. [ ] Run sheet
