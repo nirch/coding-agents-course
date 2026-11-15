@@ -69,7 +69,7 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 | `[UNIT_TEST_FRAMEWORK]` | Jest (server only, CommonJS). No client unit tests. |
 | `[INTEGRATION_TEST_FRAMEWORK]` | Supertest. Owned by `/dev`. |
 | `[E2E_FRAMEWORK]` | Playwright |
-| `[FEATURE]` | unfilled |
+| `[FEATURE]` | Winner selection (see Decisions made) |
 
 ## Decisions made
 
@@ -99,11 +99,12 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 - **Subagent invocation:** the human or main session invokes `plan-reviewer` and `code-reviewer` explicitly. The `dev` skill does not call them (the `03-skills` files stay unchanged). `CLAUDE.md`'s SDLC workflow section gets one line per reviewer, added in `04-subagents`.
 - **Subagent tools and model:** both are read-only. `plan-reviewer`: `Read, Grep, Glob`. `code-reviewer`: `Read, Grep, Glob, Bash` (Bash limited by its prompt to `git diff`, `git status`, `git log`). `model` unset (inherits).
 - **Subagent output formats:** `plan-reviewer` returns `Verdict: approve | revise` plus numbered issues (plan section, problem, violated reference). `code-reviewer` returns findings grouped Critical / Major / Minor (`file:line`, problem, suggested fix), then a plan-alignment note and a test-coverage note.
+- **The feature: winner selection.** On the admin scoring summary page, the admin selects one team as the event's winner. The event page then shows a badge on that team's row. The admin can return to the summary at any time and select a different winner. Scope limits: no tie handling, no incomplete-scoring warning, no podium, no reveal step. Stored on its own field; it does not change the event `status` (the missing status transition stays a documented limitation).
+
 - **Known limitations of the existing app are documented, not fixed:** the missing event-status transition (nothing moves an event out of `draft`) and the missing role check on the criteria write routes.
 
 ## Open decisions
 
-- **The feature.** Selection criteria: small enough for ~70 minutes; touches an existing flow, so the hook's docs diff shows a change to an existing flow; ideally touches role-based access or another area where a reviewer can catch a real issue.
 - **CLAUDE.md update at `06-test-baseline`** (`demo-day-sdlc/CLAUDE.md`, same commit as the Playwright setup; do not edit earlier): (1) tech stack Testing row adds Playwright (already names Jest and supertest); (2) commands section lists the server test command, the E2E command, and the one-time test DB setup command, and drops the "No tests found" note once smoke tests exist; (3) testing policy covers server tests (Jest + Supertest in `server/src/__tests__/`), E2E, and the `DATABASE_URL_TEST` rule.
 - **What is shown live** in the infrastructure tour, if anything (e.g. generating one flow doc).
 - **How students get the kit:** the handout lists the files to copy; the repo at tag `05-hook` is the worked example.
