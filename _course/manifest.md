@@ -33,7 +33,7 @@ specs/features/      <timestamp>-<name>.md        (spec, written by /product)
                      <timestamp>-<name>.plan.md   (plan, written by /dev)
 ```
 
-The test baseline (Jest, Vitest, Supertest, Playwright configs, test DB scripts) is project-specific and not part of the kit.
+The test baseline (Jest, Supertest, Playwright configs, test DB setup) is project-specific and not part of the kit.
 
 ## Checkpoint tags
 
@@ -47,7 +47,7 @@ Tag after the hook's docs follow-up commit lands, so each tag includes updated d
 | `03-skills` | `product`, `dev`, `qa` added |
 | `04-subagents` | `plan-reviewer`, `code-reviewer` added |
 | `05-hook` | Hook + `update-docs.sh` installed and tested. Infrastructure complete. |
-| `06-test-baseline` | Jest (server, already installed), Vitest (client, added), Supertest, Playwright, test DB set up; one smoke test per level; commands in CLAUDE.md |
+| `06-test-baseline` | Jest (server, already installed), Supertest (already installed), Playwright (added), minimal `demoday_test` DB; one smoke test per level (Jest unit, Supertest, Playwright); commands in CLAUDE.md. No client unit tests. |
 | `07-feature-spec` | Feature spec (with acceptance criteria and UI contract) written by `/product` |
 | `08-feature-e2e-tests` | E2E tests written by `/qa` (failing, pre-implementation) |
 | `09-feature-plan-reviewed` | Plan file written and revised after `plan-reviewer` |
@@ -66,7 +66,7 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 | Frontend (existing) | React (Vite) |
 | Backend (existing) | Node.js, Express |
 | Database (existing) | PostgreSQL (local install, no Docker) + Sequelize |
-| `[UNIT_TEST_FRAMEWORK]` | Server: Jest (CommonJS). Client: Vitest (Vite). |
+| `[UNIT_TEST_FRAMEWORK]` | Jest (server only, CommonJS). No client unit tests. |
 | `[INTEGRATION_TEST_FRAMEWORK]` | Supertest. Owned by `/dev`. |
 | `[E2E_FRAMEWORK]` | Playwright |
 | `[FEATURE]` | unfilled |
@@ -80,7 +80,11 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 - **Hook model and timeout:** `claude -p` runs with the model unset (inherits the default). The call is wrapped in a timeout (default 300 seconds, overridable through an environment variable); on timeout the script logs it and exits without committing. Portable implementation: `timeout`/`gtimeout` if present, otherwise a shell watchdog (macOS has no `timeout` by default).
 - **Hook safety layers:** headless Claude gets Read, Grep, Glob, and Edit/Write under `docs/` only, no Bash. The prompt forbids touching `docs/design-brief.md`, and the script also restores it after the call and stages `docs/` without it.
 - **Tests start with the new feature:** existing code is not backfilled. `code-reviewer` checks test coverage of the diff only.
-- **Unit frameworks:** two runners. Server: Jest (the server is CommonJS, and Vitest's `vi.mock` does not intercept `require()`, so refactoring to ESM just for Vitest is not justified; Jest 30 is already in `server/package.json`). Client: Vitest (reuses the Vite config; Jest on a Vite client needs transform and `import.meta.env` workarounds). `dev` and `qa` skills stay framework-agnostic: they use the frameworks and commands listed in CLAUDE.md, and CLAUDE.md lists one test command per package. The handout explains why there are two runners. Integration: Supertest, owned by `/dev` and written with the unit tests. `/qa` runs all three levels.
+- **Unit frameworks (revised at step 8):** one unit runner, server only: Jest (the server is CommonJS, and Vitest's `vi.mock` does not intercept `require()`; Jest 30 is already in `server/package.json`). No client unit tests and no Vitest: UI behavior is covered by Playwright. This supersedes the earlier two-runner decision and the discovery report's "Vitest replaces Jest". `dev` and `qa` skills stay framework-agnostic: they use the frameworks and commands listed in CLAUDE.md. Integration: Supertest, owned by `/dev` and written with the unit tests. `/qa` runs all three levels (Jest, Supertest, Playwright).
+- **Test baseline scope (step 8):** minimal setup, no app-code changes, no refactors. Showcase = dev tests (Jest + Supertest) and QA tests (Playwright E2E).
+- **Playwright location (step 8):** inside `client/`: `@playwright/test` as a client devDependency, `client/playwright.config.js`, specs in `client/e2e/`, command `npm run test:e2e` run from `client/`. No new package, no root `package.json`. Chromium only, one worker, `reuseExistingServer: false` on ports 3000 and 5173 (a running dev server must be stopped first). Config sets `screenshot: 'only-on-failure'` and `trace: 'retain-on-failure'` so `/qa` has failure artifacts to read. `playwright-report/`, `test-results/`, `blob-report/` added to `.gitignore`.
+- **No Playwright MCP server (step 8):** E2E runs through the Playwright CLI (`npm run test:e2e`), which is the deterministic gate. The MCP server is not in the baseline or the kit; it may appear in the handout as an optional "going further" note. Playwright's own agent definitions (planner, generator, healer) are not used, so they do not compete with `/qa`.
+- **Test database (step 8):** minimal separate `demoday_test` DB. One-time setup uses the existing scripts (`createdb`, then `db:migrate` and `db:seed` with `NODE_ENV=test` and `DATABASE_URL_TEST`), wrapped in one npm script. `DATABASE_URL_TEST` added to `.env.example`. No reset/truncate script, no `_test` name guard, no change to `server/src/config/database.js`. Tests create their own uniquely named data (e.g. timestamp suffix) and never assume an empty DB. Playwright starts the API with `NODE_ENV=test` plus Vite through its `webServer` config. Known risk, documented in CLAUDE.md as a rule: if `DATABASE_URL_TEST` is unset, the `test` config falls back to the dev DB.
 - **Plan storage:** `/dev` saves the plan as a separate file next to its spec: `specs/features/<timestamp>-<name>.plan.md`.
 - **E2E before implementation:** `/product` adds a UI contract (routes and role access, visible labels/messages, key states, assumed test data) to every spec. `/qa` writes Playwright tests against it using role/label locators (`data-testid` only where the contract names it), checks that tests are collected and fail for the expected reason, and after implementation may fix locators only, never assertions (reporting each change). `plan-reviewer` checks the plan against the contract.
 - **Hook log:** `.git/update-docs.log`.
@@ -100,8 +104,7 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 ## Open decisions
 
 - **The feature.** Selection criteria: small enough for ~70 minutes; touches an existing flow, so the hook's docs diff shows a change to an existing flow; ideally touches role-based access or another area where a reviewer can catch a real issue.
-- **Test database strategy** (local PostgreSQL): separate test DB, and how it is created, seeded, and reset for integration and E2E tests. Decided at step 8 (`06-test-baseline`). Known inputs: Postgres 14.19, and the local role has `CREATEDB` and superuser.
-- **CLAUDE.md update at `06-test-baseline`** (`demo-day-sdlc/CLAUDE.md`, same commit as the Vitest setup; do not edit earlier): (1) tech stack Testing row names both runners plus Playwright; (2) commands section lists one test command per package plus the E2E command, and drops the "No tests found" note once smoke tests exist; (3) testing policy covers client tests (Vitest) as well as server (Jest + Supertest in `server/src/__tests__/`). Client test location is decided at step 8.
+- **CLAUDE.md update at `06-test-baseline`** (`demo-day-sdlc/CLAUDE.md`, same commit as the Playwright setup; do not edit earlier): (1) tech stack Testing row adds Playwright (already names Jest and supertest); (2) commands section lists the server test command, the E2E command, and the one-time test DB setup command, and drops the "No tests found" note once smoke tests exist; (3) testing policy covers server tests (Jest + Supertest in `server/src/__tests__/`), E2E, and the `DATABASE_URL_TEST` rule.
 - **What is shown live** in the infrastructure tour, if anything (e.g. generating one flow doc).
 - **How students get the kit:** the handout lists the files to copy; the repo at tag `05-hook` is the worked example.
 
@@ -120,7 +123,7 @@ Order of work. One at a time.
 5. [x] Skills (`03-skills`)
 6. [x] Subagents (`04-subagents`)
 7. [x] Hook + `update-docs.sh` (`05-hook`)
-8. [ ] Test baseline (`06-test-baseline`)
+8. [x] Test baseline (`06-test-baseline`)
 9. [ ] Rehearsal of the feature + tags `07`–`11`
 10. [ ] Run sheet
 11. [ ] Student handout
