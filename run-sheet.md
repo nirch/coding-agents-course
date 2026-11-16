@@ -320,11 +320,16 @@ winner selection implementation
 
 ### 4.7 `code-reviewer` (8 min) — no tag
 
-Status: TODO(rehearsal)
+Status: done
 
-- **Prompt:** `TODO(rehearsal)`
-- **Expected output:** `TODO(rehearsal)` (first line `Reviewed: ...`, findings grouped Critical / Major / Minor, plan-alignment note, test-coverage note)
-- **⏩ If slow:** show the prompt and report above, then continue to 4.8 using the fix state.
+- **Prompt:**
+
+```
+@.claude/agents/code-reviewer.md last commit (winner selection)
+```
+
+- **Expected output:** the `code-reviewer` subagent runs on the last non-`docs:` commit and returns a report that starts with `Reviewed: ...`, then findings grouped by severity, a plan-alignment note and a test-coverage note. It changes no files. Full session and both reports (the subagent's and Claude's relay): [`rehearsal/4.7-code-review.md`](rehearsal/4.7-code-review.md).
+- **⏩ If slow:** show the prompt above and the reports in the transcript, then continue to 4.8 using the fix state.
 - **Point out:** the reviewer reads the committed diff, not the working tree. It skips hook commits (`docs: update for ...`) when asked for `last commit`.
 
 ### 4.8 `/dev` fixes the findings, separate commit (5 min) — no tag (commit `7c55d17`)
