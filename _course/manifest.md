@@ -141,6 +141,6 @@ Order of work. One at a time.
 7. [x] Hook + `update-docs.sh` (`05-hook`)
 8. [x] Test baseline (`06-test-baseline`)
 9. [x] Rehearsal of the feature + tags `07`–`11`
-10. [ ] Run sheet — in progress: skeleton written (`run-sheet.md`). Feature steps 4.1–4.9 await prompt + report from rehearsal (each step has a `Status:` marker; `TODO(rehearsal)` = not yet filled)
+10. [x] Run sheet — in progress: skeleton written (`run-sheet.md`). Feature steps 4.1–4.9 await prompt + report from rehearsal (each step has a `Status:` marker; `TODO(rehearsal)` = not yet filled)
 11. [ ] Student handout
 12. [ ] Slides (intro, transitions, recap)
