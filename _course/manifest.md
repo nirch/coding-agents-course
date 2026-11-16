@@ -118,6 +118,8 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 
 - **Known limitations of the existing app are documented, not fixed:** the missing event-status transition (nothing moves an event out of `draft`) and the missing role check on the criteria write routes.
 
+- **Practice exercise (post-handout):** `PRACTICE.md` in the demo repo root, committed on `main` as `docs: add practice exercise` (the `docs:` prefix makes the hook skip it), with one line added to `README.md`. Students fork `github.com/nirch/demo-day-sdlc`, branch from `main`, and run the nine-step cycle on a new feature: **CSV export of an event's scores**. It is a brief, not a walkthrough: acceptance-level content, a checklist mapped to the nine steps, no per-step prompts (the handout has them) and no solution. Agreed CSV scope: one row per team; columns are team name, one column per criterion (average across judges), total, judge count. Includes a "Before you start" section (fork, hooks path, `gh` against the fork, test DB) and a short "set up some data" note (manual setup through the UI; no seed script is added to the kit). The client-side auth catch of downloading a file (JWT in `localStorage`) is deliberately **not** mentioned: students discover it. Like the handout, it is not on tags `07`–`11` or on `winner-selection-feature-1`.
+
 ## Open decisions
 
 - **CLAUDE.md update at `06-test-baseline`** (`demo-day-sdlc/CLAUDE.md`, same commit as the Playwright setup; do not edit earlier): (1) tech stack Testing row adds Playwright (already names Jest and supertest); (2) commands section lists the server test command, the E2E command, and the one-time test DB setup command, and drops the "No tests found" note once smoke tests exist; (3) testing policy covers server tests (Jest + Supertest in `server/src/__tests__/`), E2E, and the `DATABASE_URL_TEST` rule.
@@ -145,3 +147,4 @@ Order of work. One at a time.
 10. [x] Run sheet — in progress: skeleton written (`run-sheet.md`). Feature steps 4.1–4.9 await prompt + report from rehearsal (each step has a `Status:` marker; `TODO(rehearsal)` = not yet filled)
 11. [x] Student handout (`HANDOUT.md` in the demo repo)
 12. [x] Slides (intro, transitions, recap): Marp markdown in `slides/`
+13. [x] Practice exercise (`PRACTICE.md` in the demo repo, CSV export of event scores). Added after the original order; not part of the rehearsal.
