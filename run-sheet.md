@@ -300,10 +300,15 @@ Status: done
 
 ### 4.6 Commit, then the hook updates the docs (6 min) — end: `10-feature-implemented`
 
-Status: TODO(rehearsal)
+Status: done
 
-- **Prompt:** `TODO(rehearsal)` (the commit request)
-- **Expected output:** `TODO(rehearsal)` (implementation commit, then `docs: update for <short-sha>`)
+- **Prompt:** none. This step is not a Claude prompt: the instructor commits the uncommitted changes from step 4.5 by hand (terminal or Git GUI). Rehearsal commit message:
+
+```
+winner selection implementation
+```
+
+- **Expected output:** the commit returns immediately (18 files). About 30 seconds later the hook adds a second commit, `docs: update for <short-sha>`, with 5 changed doc files. No transcript: there is no Claude session in this step, only the hook log below.
 - **Show the hook log. Real rehearsal entries for `59fc870`:**
   - `claude:` lists what changed: `docs/flows/select-winner.md` (new), `docs/README.md`, `docs/architecture.md`, `docs/flows/admin-views-results.md`, `docs/flows/event-list-detail-delete.md`.
   - `committed docs: update for 59fc870 (5 file(s): ...)`
