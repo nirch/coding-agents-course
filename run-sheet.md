@@ -355,12 +355,17 @@ give me a short commit message (I will commit)
 
 ### 4.9 `/qa` runs all tests, final commit (6 min) — end: `11-feature-done`
 
-Status: TODO(rehearsal)
+Status: done
 
-- **Prompt:** `TODO(rehearsal)`
-- **Expected output:** `TODO(rehearsal)` (Jest, Supertest and Playwright results; test report `specs/features/<timestamp>-winner-selection.test-report.md`; locator-only fixes, each reported)
+- **Prompt:**
+
+```
+/qa @specs/features/20261115-1728-winner-selection.md feature is fully implemented.
+```
+
+- **Expected output:** `/qa` runs the server tests (Jest and Supertest), the Playwright E2E suite and lint, then writes the test report `specs/features/20261115-1728-winner-selection.test-report.md` with an acceptance-criteria-to-test table. It reports any locator fix it had to make; in rehearsal none was needed. It does not commit, so commit the report by hand (rehearsal message: `winner selection test report`). Full session and report: [`rehearsal/4.9-qa-run.md`](rehearsal/4.9-qa-run.md).
 - **Commit, then show the hook log:** `no doc changes` (real entry for `9c9b350`: the report adds nothing the docs describe).
-- **⏩ If slow:** show the prompt and report above, then `git reset --hard 11-feature-done && git clean -fd`
+- **⏩ If slow:** show the prompt above and the report in the transcript, then `git reset --hard 11-feature-done && git clean -fd`
 - **Point out:** locators may change, assertions never; an assertion change goes back through the spec.
 
 ---
