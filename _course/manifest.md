@@ -89,7 +89,7 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 - **E2E before implementation:** `/product` adds a UI contract (routes and role access, visible labels/messages, key states, assumed test data) to every spec. `/qa` writes Playwright tests against it using role/label locators (`data-testid` only where the contract names it), checks that tests are collected and fail for the expected reason, and after implementation may fix locators only, never assertions (reporting each change). `plan-reviewer` checks the plan against the contract.
 - **Hook log:** `.git/update-docs.log`.
 - **Teaching surface:** terminal.
-- **PostgreSQL:** local install, not Docker. The handout must list it as a prerequisite.
+- **PostgreSQL:** local install, not Docker. The handout does not list it (it is the demo app's requirement, not the kit's); it is in the demo `CLAUDE.md`.
 - **Working copy name:** `demo-day-sdlc` (confirmed).
 - **Lint:** ESLint will be added to the working copy (the existing app has no linter). The lint command goes into CLAUDE.md. ESLint is added inside `01-claude-md`, in the same step as CLAUDE.md (no separate tag).
 - **Deployment:** not mentioned anywhere (CLAUDE.md, docs, materials). The old Render reference in the deleted CLAUDE.md is ignored.
@@ -123,7 +123,7 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 - **CLAUDE.md update at `06-test-baseline`** (`demo-day-sdlc/CLAUDE.md`, same commit as the Playwright setup; do not edit earlier): (1) tech stack Testing row adds Playwright (already names Jest and supertest); (2) commands section lists the server test command, the E2E command, and the one-time test DB setup command, and drops the "No tests found" note once smoke tests exist; (3) testing policy covers server tests (Jest + Supertest in `server/src/__tests__/`), E2E, and the `DATABASE_URL_TEST` rule.
 - **What is shown live** in the infrastructure tour, if anything (e.g. generating one flow doc).
 - **How students get the kit:** the handout lists the files to copy, with links to the worked example on `main` of `github.com/nirch/demo-day-sdlc` (not tag `05-hook`, which lacks the hook PATH fix and the final `code-reviewer` text).
-- **Handout (step 11):** `handout.md` at the workspace root. Section 1 is the infrastructure adoption path (one block per component, in adoption order, with example links and what to customize); section 2 is the nine-step feature cycle with generic prompts and the Opus/Sonnet switch points. Prerequisites list only what the kit itself needs (`claude` on the PATH, a POSIX shell, `gh` for PR review), not the demo app's Node or PostgreSQL. The docs bootstrap appears as a generic starter prompt derived from the two rehearsal prompts (docs + architecture + flows; separate `design-brief` prompt), not the Demo Day originals.
+- **Handout (step 11):** `HANDOUT.md` and a thin `README.md` live in the demo repo (`demo-day-sdlc`) root on `main`, committed once as `docs: add README and handout` (`00588e2`; the `docs:` prefix makes the hook skip it). There is no copy in the authoring workspace: edit it in the demo repo, on `main`, before class and before `git switch -C live main`. `main` therefore holds tags `00`–`06`, the two fixes and this commit. The branch `winner-selection-feature-1` and tags `07`–`11` do not contain it. The README only points to the handout, `CLAUDE.md`, the hook README and `docs/`. Section 1 is the infrastructure adoption path (one block per component, in adoption order, with example links and what to customize); section 2 is the nine-step feature cycle with generic prompts and the Opus/Sonnet switch points. Prerequisites list only what the kit itself needs (`claude` on the PATH, a POSIX shell, `gh` for PR review), not the demo app's Node or PostgreSQL. The docs bootstrap appears as a generic starter prompt derived from the two rehearsal prompts (docs + architecture + flows; separate `design-brief` prompt), not the Demo Day originals.
 
 ## Discovery questions (answered by the read-only discovery step)
 
@@ -143,5 +143,5 @@ Order of work. One at a time.
 8. [x] Test baseline (`06-test-baseline`)
 9. [x] Rehearsal of the feature + tags `07`–`11`
 10. [x] Run sheet — in progress: skeleton written (`run-sheet.md`). Feature steps 4.1–4.9 await prompt + report from rehearsal (each step has a `Status:` marker; `TODO(rehearsal)` = not yet filled)
-11. [x] Student handout (`handout.md`)
+11. [x] Student handout (`HANDOUT.md` in the demo repo)
 12. [ ] Slides (intro, transitions, recap)

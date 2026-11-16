@@ -393,5 +393,5 @@ Status: done
 Status: TODO(rehearsal)
 
 - Map each step of the demo back to the session 1–2 topics. Use the slides in `slides/recap.md`.
-- Hand out the adoption kit and the student handout (`handout.md`).
+- Hand out the adoption kit and the student handout (`HANDOUT.md`, in the demo repo on `main`, linked from its `README.md`).
 - **Fallback:** none needed; no live step.
