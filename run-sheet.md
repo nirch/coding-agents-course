@@ -2,13 +2,15 @@
 
 Instructor script for the 180-minute live demo. Taught in Hebrew, this sheet is in English. Taught from the terminal, in `demo-day-sdlc/`.
 
-> **Status: SKELETON.** Tour stops are drafted from the repo. Feature-cycle prompts and expected output are `TODO(rehearsal)` and are filled step by step from real rehearsal runs. Timings are the brief's defaults.
+> **Status: in progress.** Part 4 is filled from real rehearsal runs (prompts, transcripts, hook-log entries). Parts 1–3 and 5 are drafted from the repo. Timings are the brief's defaults.
 > Names, tags and paths follow `_course/manifest.md`.
 
 **How to read a step**
-- Tour stops (Part 2): description, what to show, what to point out, fallback tag. No prompts.
-- Feature steps (Part 4): timing, exact prompt, expected output, `⏩ If slow`, what to point out.
+- Tour stops (Part 2): where it is on `main`, commits that added it (GitHub links), what to show, what to point out, what it prevents. No prompts, no checkouts.
+- Feature steps (Part 4): timing, exact prompt, expected output (with a link to the rehearsal transcript), `⏩ If slow`, what to point out.
 - `Status:` marker on each step: `TODO(rehearsal)` until filled, then `done`.
+
+**Branches.** Parts 1–3 (start, tour) run on `main`, which holds the whole infrastructure (tags `00`–`06`, the hook PATH fix and the final `code-reviewer` text) and none of the feature. Part 4 runs on a `live` branch created from `main` at the break. Never commit on `main` and never reset it.
 
 ---
 
@@ -25,29 +27,32 @@ Instructor script for the 180-minute live demo. Taught in Hebrew, this sheet is 
 - [ ] Ports 3000 and 5173 free (E2E starts its own servers and does not reuse running ones)
 - [ ] `gh` installed and authenticated (only if you show `code-reviewer` in `pr` mode)
 - [ ] A second terminal ready for `tail -f .git/update-docs.log`
-- [ ] Working tree clean; on the `live` branch (see below)
+- [ ] Working tree clean; on `main`, up to date with `origin/main`
+- [ ] Tags are fetched (`git fetch --tags`; `git tag` lists `00`–`11`) and branch `winner-selection-feature-1` is available locally or on `origin`
 
 ### Set up the live branch
 
-Do this once before class, from `demo-day-sdlc/`:
+Do this at the break (section 3), from `demo-day-sdlc/`:
 
 ```bash
-git switch -c live 00-baseline
+git switch -C live main
 ```
 
-Run the whole demo on `live`. Jumping to a tag is then a reset of this branch, not a detached HEAD, and commits made during the demo still trigger the hook.
+`-C` recreates `live` from `main` if it is left over from an earlier run. Run all of Part 4 on `live`. Jumping to a tag is then a reset of this branch, not a detached HEAD, and commits made during Part 4 still trigger the hook.
 
 ### Tag map
 
-| Tag | State | Segment |
+Tags `00`–`06` are history only: they mark the state after each preparation step and are used here for the commit links in Part 2. Tags `07`–`11` are the fallback targets in Part 4. They are on the `winner-selection-feature-1` branch, not on `main`.
+
+| Tag | State | Used in |
 |---|---|---|
-| `00-baseline` | Existing app, untouched | 1. Starting point |
+| `00-baseline` | Existing app, untouched | 1 (`git ls-tree`) |
 | `01-claude-md` | ESLint + CLAUDE.md | 2.1 |
 | `02-docs` | architecture, flows, design brief | 2.2 |
 | `03-skills` | `product`, `dev`, `qa` | 2.3 |
-| `04-subagents` | `plan-reviewer`, `code-reviewer` | 2.4 |
-| `05-hook` | hook + `update-docs.sh` (older script, before the PATH fix) | 2.5 |
-| `06-test-baseline` | Jest, Supertest, Playwright, test DB | 2.6, start of Part 4 |
+| `04-subagents` | `plan-reviewer`, `code-reviewer` (first version) | 2.4 |
+| `05-hook` | hook + `update-docs.sh` (first version, before the PATH fix) | 2.5 |
+| `06-test-baseline` | Jest, Supertest, Playwright, test DB | 2.6 |
 | `07-feature-spec` | spec written | 4.1 |
 | `08-feature-e2e-tests` | failing E2E tests | 4.2 |
 | `09-feature-plan-reviewed` | plan reviewed and revised (includes the `code-reviewer` rewrite) | 4.4 |
@@ -58,15 +63,19 @@ Commit `7c55d17` (review fixes) has no tag. It sits between `10` and `11`.
 
 ### Recovery playbook
 
-**Jump to a tag** (discards everything uncommitted on `live`; only ever run this in `demo-day-sdlc/`):
+**Jump to a tag** (discards everything uncommitted on `live`; run it only on `live`, in `demo-day-sdlc/`, never on `main`):
 
 ```bash
 git reset --hard <tag> && git clean -fd
 ```
 
+**Back to the start of Part 4:** `git reset --hard main && git clean -fd`.
+
 Stop any dev servers first. A jump doesn't clear `.git/update-docs.log`; it is not tracked, so it keeps the rehearsal entries plus anything the class adds.
 
-**Slow or stalled agent.** Give it a short time limit, then switch to the fallback: show the saved prompt and the real report from this sheet, say what the agent would be doing, and jump to the next tag. Each feature step has an `⏩ If slow` line with the exact tag.
+**Tags `07` and `08` carry the first version of `code-reviewer`.** The final text was committed on `main` and is also in tag `09`. It does not matter for 4.2 and 4.3 (the reviewer is not used there). From `09` on, the final text is there.
+
+**Slow or stalled agent.** Give it a short time limit, then switch to the fallback: show the saved prompt and the real report (linked from the step), say what the agent would be doing, and jump to the next tag. Each feature step has an `⏩ If slow` line with the exact tag.
 
 **Hook did not run or logged an error.** Check `git config core.hooksPath` and that `claude` is on the PATH (the log's first rehearsal entry shows `claude: command not found`).
 
@@ -74,28 +83,32 @@ Stop any dev servers first. A jump doesn't clear `.git/update-docs.log`; it is n
 
 ---
 
-## 1. The starting point (10 min) — `00-baseline`
+## 1. The starting point (10 min) — on `main`
 
 Status: TODO(rehearsal)
 
-- **Description:** show Demo Day as it is: a working app, no CLAUDE.md, no docs, no tests. State what we will add and why, in the order of the adoption path.
+- **Description:** show Demo Day as it is: a working app. State what we will add and why, in the order of the adoption path.
 - **Show:**
-  - The running app (admin login, create an event, scoring summary page).
-  - `ls` of the repo: no CLAUDE.md, no `docs/`, no tests.
+  - The running app (admin login, create an event, scoring summary page). The additions in this course are an overlay and do not change the application code, so the app on `main` is the original app.
+  - The original repo, without checking anything out: `git ls-tree --name-only 00-baseline`. It lists only `client/`, `server/`, `.env.example` and `.gitignore`: no CLAUDE.md, no `docs/`, no skills, no tests.
 - **Point out:** this is a real, existing project, not a scaffold. Everything we add next is an overlay that students can copy to their own repo.
-- **Fallback:** `git reset --hard 00-baseline && git clean -fd`
+- **Fallback:** none needed.
 
 ---
 
-## 2. Infrastructure tour (75 min, prebuilt)
+## 2. Infrastructure tour (75 min, prebuilt, on `main`)
 
-Each stop: check out the tag, open the files, explain why each instruction exists, what it prevents, and what to customize. No prompts in this part.
+Stay on `main`. Each stop: open the files as they are on `main`, explain why each instruction exists, what it prevents, and what to customize. No prompts and no checkouts in this part. The **Added in** links go to the commits on GitHub; open one if you want to show the exact diff. Don't commit anything on `main`.
 
-### 2.1 CLAUDE.md (10 min) — `01-claude-md`
+### 2.1 CLAUDE.md (10 min)
 
 Status: TODO(rehearsal)
 
-- **Check out:** `git reset --hard 01-claude-md`
+- **Where it is:** `CLAUDE.md` at the root; ESLint config in `server/` and `client/`.
+- **Added in:**
+  - ESLint: [`6e47751`](https://github.com/nirch/demo-day-sdlc/commit/6e47751) Add ESLint to client and server
+  - CLAUDE.md: [`0518c4b`](https://github.com/nirch/demo-day-sdlc/commit/0518c4b) first version, [`baf3f14`](https://github.com/nirch/demo-day-sdlc/commit/baf3f14) clearer, more consistent, [`8ad9c52`](https://github.com/nirch/demo-day-sdlc/commit/8ad9c52) detailed conventions (tag `01-claude-md`)
+  - Later edits: [`06c3144`](https://github.com/nirch/demo-day-sdlc/commit/06c3144) point to flow docs, [`2c538de`](https://github.com/nirch/demo-day-sdlc/commit/2c538de) contribution guidelines
 - **Show:** `CLAUDE.md` (Overview, the marked `## Stack` section, Commands, Conventions, SDLC workflow) and the ESLint addition (`npm run lint` in `server/` and `client/`).
 - **Point out:**
   - Lean on purpose: it points to `docs/`, the design brief and the skills instead of copying them. One source per fact.
@@ -103,12 +116,13 @@ Status: TODO(rehearsal)
   - Students change the `## Stack` and `## Commands` sections (`CUSTOMIZE` comments).
 - **Prevents:** wrong-library suggestions, `import` in a CommonJS server, running commands from the wrong folder.
 
-### 2.2 `/docs` (15 min) — `02-docs`
+### 2.2 `/docs` (15 min)
 
 Status: TODO(rehearsal)
 
-- **Check out:** `git reset --hard 02-docs`
-- **Show:** `docs/README.md` (index), `docs/architecture.md`, one file in `docs/flows/`, and `docs/design-brief.md`.
+- **Where it is:** `docs/README.md` (index), `docs/architecture.md`, `docs/flows/`, `docs/design-brief.md`.
+- **Added in:** [`a07dffd`](https://github.com/nirch/demo-day-sdlc/commit/a07dffd) architecture doc and per-flow docs, [`fcadf81`](https://github.com/nirch/demo-day-sdlc/commit/fcadf81) UI design brief (tag `02-docs`)
+- **Show:** `docs/README.md`, `docs/architecture.md`, one file in `docs/flows/`, and `docs/design-brief.md`.
 - **Point out:**
   - Bootstrapped once, by an interactive prompt with explore subagents (one per flow), then reviewed by a human before commit.
   - Wrong docs mislead every later agent, so review generated docs.
@@ -116,38 +130,41 @@ Status: TODO(rehearsal)
   - CLAUDE.md and the `dev` skill reference these docs.
 - **Prevents:** agents re-exploring the whole codebase every time, and guessing at flows.
 
-### 2.3 Skills (20 min) — `03-skills`
+### 2.3 Skills (20 min)
 
 Status: TODO(rehearsal)
 
-- **Check out:** `git reset --hard 03-skills`
-- **Show:** `.claude/skills/product/SKILL.md`, `.claude/skills/dev/SKILL.md`, `.claude/skills/qa/SKILL.md`.
+- **Where it is:** `.claude/skills/product/SKILL.md`, `.claude/skills/dev/SKILL.md`, `.claude/skills/qa/SKILL.md`.
+- **Added in:** [`5db70a6`](https://github.com/nirch/demo-day-sdlc/commit/5db70a6) the three SKILL.md files (tag `03-skills`)
+- **Show:** the three files above.
 - **Point out (per skill):** responsibility, inputs it reads, output file, what it must not do.
   - `product`: spec with acceptance criteria and a UI contract, written to `specs/features/<timestamp>-<name>.md`.
   - `qa`: Playwright tests written before implementation from the UI contract; after implementation it may fix locators only, never assertions.
   - `dev`: plan file `<timestamp>-<name>.plan.md`, then implementation, unit tests (Jest) and integration tests (Supertest). Ends with "leave changes uncommitted".
 - **Customize:** the framework names live in CLAUDE.md, so the skills stay framework-agnostic.
 
-### 2.4 Subagents (10 min) — `04-subagents`
+### 2.4 Subagents (10 min)
 
 Status: TODO(rehearsal)
 
-- **Check out:** `git reset --hard 04-subagents`
-- **Show:** `.claude/agents/plan-reviewer.md`, `.claude/agents/code-reviewer.md` (tools line and output format).
+- **Where it is:** `.claude/agents/plan-reviewer.md`, `.claude/agents/code-reviewer.md`.
+- **Added in:** [`39c3a82`](https://github.com/nirch/demo-day-sdlc/commit/39c3a82) both subagents (tag `04-subagents`). Final `code-reviewer` text and the matching `CLAUDE.md` lines: [`36f793a`](https://github.com/nirch/demo-day-sdlc/commit/36f793a) usage line and targets.
+- **Show:** both files (tools line and output format).
 - **Point out:**
   - Both are read-only. A reviewer that edits code hides what it changed.
   - `plan-reviewer` returns `Verdict: approve | revise` plus numbered issues.
   - `code-reviewer` returns Critical / Major / Minor findings, a plan-alignment note and a test-coverage note, and reviews the diff only (no backfill of old untested code).
+  - `code-reviewer` takes a target: `pr <number>`, `commit <sha>`, `commit <name>` or `last commit` (skips `docs:` commits), and starts its report with what it reviewed. You use it in 4.7.
   - The human invokes them explicitly; the `dev` skill does not call them.
-- **Note:** the reviewer text at `09` onward is a later rewrite of the `04` version (usage line, targets). If you want to show the final version, show it in Part 4.
 
-### 2.5 Hook (15 min) — `05-hook`
+### 2.5 Hook (15 min)
 
 Status: TODO(rehearsal)
 
-- **Check out:** `git reset --hard 05-hook`
+- **Where it is:** `.githooks/post-commit`, `scripts/update-docs.sh`, `.githooks/README.md`.
+- **Added in:** [`3da0c0e`](https://github.com/nirch/demo-day-sdlc/commit/3da0c0e) post-commit hook and update-docs.sh, [`a0e1f43`](https://github.com/nirch/demo-day-sdlc/commit/a0e1f43) README for the hook (tag `05-hook`). Later fix: [`09b2503`](https://github.com/nirch/demo-day-sdlc/commit/09b2503) PATH setup, so the hook works from Git GUIs.
 - **Show:**
-  - `.githooks/post-commit`, `scripts/update-docs.sh`, `.githooks/README.md`.
+  - The three files above.
   - `git config core.hooksPath .githooks` (git hooks are not versioned, so each clone needs this).
   - **Log:** open `.git/update-docs.log` (or `tail -f` it in the second terminal). It is a real capture from the rehearsal; see the entries listed in section 4 for the decisions the hook made.
 - **Point out:**
@@ -155,14 +172,15 @@ Status: TODO(rehearsal)
   - It maintains docs; it does not create them from nothing (if `docs/` is missing, it logs and skips).
   - Safety layers: headless Claude gets Read, Grep, Glob and Edit/Write under `docs/` only, no Bash. `design-brief.md` is restored after every call. Timeout 300 s (`UPDATE_DOCS_TIMEOUT`). Recursion guard skips `docs:` commits.
   - Output is a separate commit `docs: update for <short-sha>`.
-- **Note:** `05` has the script before the PATH fix (`09b2503`). Don't run the hook live at this tag; use the log to show behavior.
+- **Note:** the hook runs for real in 4.1–4.9 on `live`. Don't make a commit on `main` to show it.
 
-### 2.6 Test baseline (5 min) — `06-test-baseline`
+### 2.6 Test baseline (5 min)
 
 Status: TODO(rehearsal)
 
-- **Check out:** `git reset --hard 06-test-baseline`
-- **Show:** `server/` Jest config and smoke test, Supertest smoke test, `client/playwright.config.js`, `client/e2e/` smoke test, `npm run test:db:setup`, and the test commands in CLAUDE.md.
+- **Where it is:** `server/` Jest config and smoke test, Supertest smoke test, `client/playwright.config.js`, `client/e2e/` smoke test, `npm run test:db:setup`, and the test commands in CLAUDE.md.
+- **Added in:** [`bd32b68`](https://github.com/nirch/demo-day-sdlc/commit/bd32b68) Jest, Supertest and Playwright smoke tests (tag `06-test-baseline`)
+- **Show:** the files above.
 - **Point out:**
   - One smoke test per level, nothing more. Existing code is not backfilled with tests; tests start with the new feature.
   - Test DB is separate (`demoday_test`). Rule from CLAUDE.md: if `DATABASE_URL_TEST` is unset, the test config falls back to the dev DB.
@@ -174,10 +192,10 @@ Status: TODO(rehearsal)
 ## 3. Break (10 min)
 
 - Stop any running dev servers (ports 3000 and 5173 must be free for E2E).
-- Make sure you are on the `live` branch at `06-test-baseline`:
+- Create the live branch from `main` and stay on it for Part 4:
 
 ```bash
-git reset --hard 06-test-baseline && git clean -fd
+git switch -C live main
 ```
 
 - Second terminal: `tail -f .git/update-docs.log`.
@@ -190,7 +208,7 @@ git reset --hard 06-test-baseline && git clean -fd
 
 **Hook log:** keep `tail -f .git/update-docs.log` open. Commits in this part show two kinds of result: *no doc change* (spec, E2E tests, plan, review fixes, test report) and *docs updated* (the implementation commit).
 
-### 4.1 `/product` writes the spec (7 min) — start: `06-test-baseline`, end: `07-feature-spec`
+### 4.1 `/product` writes the spec (7 min) — start: `main` (on `live`), end: `07-feature-spec`
 
 Status: done
 
