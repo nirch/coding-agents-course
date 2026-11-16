@@ -135,7 +135,7 @@ Order of work. One at a time.
 6. [x] Subagents (`04-subagents`)
 7. [x] Hook + `update-docs.sh` (`05-hook`)
 8. [x] Test baseline (`06-test-baseline`)
-9. [ ] Rehearsal of the feature + tags `07`–`11`
+9. [x] Rehearsal of the feature + tags `07`–`11`
 10. [ ] Run sheet
 11. [ ] Student handout
 12. [ ] Slides (intro, transitions, recap)
