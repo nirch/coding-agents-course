@@ -243,11 +243,17 @@ Status: done
 
 ### 4.3 `/dev` writes the plan (8 min) — no tag
 
-Status: TODO(rehearsal)
+Status: done
 
-- **Prompt:** `TODO(rehearsal)`
-- **Expected output:** `TODO(rehearsal)` (plan file `specs/features/<timestamp>-winner-selection.plan.md`)
-- **⏩ If slow:** show the prompt and report above, then continue to 4.4 with the plan from `09-feature-plan-reviewed` (`git reset --hard 09-feature-plan-reviewed && git clean -fd`) and skip the review run.
+- **Model and mode (important):** do **not** use plan mode. Stay in regular mode, and switch to Opus manually for the plan (`/model`). After the plan is reviewed and revised (4.4), switch back to Sonnet before the implementation in 4.5. The rehearsal ran the plan on Opus 5.5.
+- **Prompt:**
+
+```
+/dev plan @../specs/features/20261115-1728-winner-selection.md
+```
+
+- **Expected output:** `/dev` reads the spec, `CLAUDE.md`, `docs/` and the code, then writes the plan to `specs/features/20261115-1728-winner-selection.plan.md`. It changes no application code and asks for approval before implementing. Full session and report: [`rehearsal/4.3-dev-plan.md`](rehearsal/4.3-dev-plan.md).
+- **⏩ If slow:** show the prompt above and the report in the transcript, then continue to 4.4 with the plan from `09-feature-plan-reviewed` (`git reset --hard 09-feature-plan-reviewed && git clean -fd`) and skip the review run.
 - **Point out:** the plan is a separate file next to the spec, so the review has something concrete to check.
 
 ### 4.4 `plan-reviewer`, then `/dev` revises (7 min) — end: `09-feature-plan-reviewed`
