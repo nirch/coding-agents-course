@@ -122,7 +122,8 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 
 - **CLAUDE.md update at `06-test-baseline`** (`demo-day-sdlc/CLAUDE.md`, same commit as the Playwright setup; do not edit earlier): (1) tech stack Testing row adds Playwright (already names Jest and supertest); (2) commands section lists the server test command, the E2E command, and the one-time test DB setup command, and drops the "No tests found" note once smoke tests exist; (3) testing policy covers server tests (Jest + Supertest in `server/src/__tests__/`), E2E, and the `DATABASE_URL_TEST` rule.
 - **What is shown live** in the infrastructure tour, if anything (e.g. generating one flow doc).
-- **How students get the kit:** the handout lists the files to copy; the repo at tag `05-hook` is the worked example.
+- **How students get the kit:** the handout lists the files to copy, with links to the worked example on `main` of `github.com/nirch/demo-day-sdlc` (not tag `05-hook`, which lacks the hook PATH fix and the final `code-reviewer` text).
+- **Handout (step 11):** `handout.md` at the workspace root. Section 1 is the infrastructure adoption path (one block per component, in adoption order, with example links and what to customize); section 2 is the nine-step feature cycle with generic prompts and the Opus/Sonnet switch points. Prerequisites list only what the kit itself needs (`claude` on the PATH, a POSIX shell, `gh` for PR review), not the demo app's Node or PostgreSQL. The docs bootstrap appears as a generic starter prompt derived from the two rehearsal prompts (docs + architecture + flows; separate `design-brief` prompt), not the Demo Day originals.
 
 ## Discovery questions (answered by the read-only discovery step)
 
@@ -142,5 +143,5 @@ Order of work. One at a time.
 8. [x] Test baseline (`06-test-baseline`)
 9. [x] Rehearsal of the feature + tags `07`–`11`
 10. [x] Run sheet — in progress: skeleton written (`run-sheet.md`). Feature steps 4.1–4.9 await prompt + report from rehearsal (each step has a `Status:` marker; `TODO(rehearsal)` = not yet filled)
-11. [ ] Student handout
+11. [x] Student handout (`handout.md`)
 12. [ ] Slides (intro, transitions, recap)
