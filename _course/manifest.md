@@ -144,4 +144,4 @@ Order of work. One at a time.
 9. [x] Rehearsal of the feature + tags `07`–`11`
 10. [x] Run sheet — in progress: skeleton written (`run-sheet.md`). Feature steps 4.1–4.9 await prompt + report from rehearsal (each step has a `Status:` marker; `TODO(rehearsal)` = not yet filled)
 11. [x] Student handout (`HANDOUT.md` in the demo repo)
-12. [ ] Slides (intro, transitions, recap)
+12. [x] Slides (intro, transitions, recap): Marp markdown in `slides/`

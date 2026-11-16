@@ -1,0 +1,64 @@
+---
+marp: true
+theme: default
+paginate: true
+---
+
+# Recap
+
+---
+
+# What we added
+
+Without touching the app code:
+
+`CLAUDE.md` · `docs/` · 3 skills · 2 subagents · 1 hook · test baseline
+
+---
+
+# The cycle, mapped to sessions 1–2
+
+| Step | Topic |
+|---|---|
+| `/product`, `/dev`, `/qa` | Skills |
+| `plan-reviewer`, `code-reviewer` | Subagents |
+| Post-commit docs update | Hooks |
+| Spec → tests → plan → code → review | Agentic SDLC |
+
+---
+
+# Why each piece exists
+
+- **CLAUDE.md:** shared rules, not re-explained every prompt
+- **docs:** faster, more accurate exploration
+- **Tests first:** the spec becomes executable
+- **Reviewers:** a second pair of eyes with fresh context
+- **Hook:** docs never go stale
+
+---
+
+# Watch out
+
+- Review generated docs: wrong docs mislead every agent
+- Reviewers are advisory: a human decides
+- Don't backfill tests: start with new and changed code
+
+---
+
+# Make it yours
+
+- Edit the `## Stack` section in `CLAUDE.md`
+- Re-bootstrap `docs/` for your codebase
+- Adjust skills to your test frameworks and commands
+- Run `git config core.hooksPath .githooks`
+
+---
+
+# Take it with you
+
+- Kit and worked example: `github.com/nirch/demo-day-sdlc` (`main`)
+- Start with `README.md` and `HANDOUT.md`
+
+---
+
+# Questions?
