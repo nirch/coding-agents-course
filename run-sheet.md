@@ -228,12 +228,17 @@ Status: done
 
 ### 4.2 `/qa` writes the E2E tests (8 min) — end: `08-feature-e2e-tests`
 
-Status: TODO(rehearsal)
+Status: done
 
-- **Prompt:** `TODO(rehearsal)`
-- **Expected output:** `TODO(rehearsal)` (failing Playwright tests; they are collected and fail for the expected reason)
+- **Prompt:**
+
+```
+/qa phase 1: write e2e test for @../specs/features/20261115-1728-winner-selection.md  spec. Note that this is before implementation so the tests currently should failed. Phase 2 (running the tests, maybe fixing them) will be done after implementation.
+```
+
+- **Expected output:** `/qa` writes `client/e2e/winner-selection.spec.js`, runs it, and reports which tests fail and why. It does not commit. Full session and report: [`rehearsal/4.2-qa.md`](rehearsal/4.2-qa.md).
 - **Commit, then show the hook log:** `no doc changes` (real entry for `bb6abb0`: Playwright tests for an unimplemented feature change no documented behavior).
-- **⏩ If slow:** show the prompt and report above, then `git reset --hard 08-feature-e2e-tests && git clean -fd`
+- **⏩ If slow:** show the prompt above and the report in the transcript, then `git reset --hard 08-feature-e2e-tests && git clean -fd`
 - **Point out:** shift-left. Tests fail now, and `/qa` checks that they fail for the right reason (missing feature, not a typo). Role/label locators only.
 
 ### 4.3 `/dev` writes the plan (8 min) — no tag
