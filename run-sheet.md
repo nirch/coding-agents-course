@@ -280,11 +280,22 @@ yes, apply all six do not re-run the reviewer
 
 ### 4.5 `/dev` implements and tests (10 min) — before `10-feature-implemented`
 
-Status: TODO(rehearsal)
+Status: done
 
-- **Prompt:** `TODO(rehearsal)`
-- **Expected output:** `TODO(rehearsal)` (migration, model, service, route, UI badge and selection; Jest and Supertest tests; changes left uncommitted)
-- **⏩ If slow:** show the prompt and report above, then `git reset --hard 10-feature-implemented && git clean -fd` and carry on from 4.6 (skip the commit).
+- **Model (reminder):** the plan and its review ran on Opus (4.3, 4.4). **Switch back to Sonnet before this step**, in regular mode, not plan mode. The rehearsal did it with `/model sonnet` in a fresh session.
+
+```
+/model sonnet
+```
+
+- **Prompt:**
+
+```
+/dev implement @specs/features/20261115-1728-winner-selection.plan.md
+```
+
+- **Expected output:** `/dev` implements the plan: migration, server route, service and validators, client badge and selection UI, plus Jest and Supertest tests and a lint run. It leaves everything uncommitted and ends with a report of what it built, test and lint results, and deviations from the plan. Full session and report: [`rehearsal/4.5-dev-implement.md`](rehearsal/4.5-dev-implement.md).
+- **⏩ If slow:** show the prompt above and the report in the transcript, then `git reset --hard 10-feature-implemented && git clean -fd` and carry on from 4.6 (skip the commit).
 - **Point out:** unit tests (Jest) and integration tests (Supertest) cover the new and changed code only. `dev` leaves changes uncommitted on purpose.
 
 ### 4.6 Commit, then the hook updates the docs (6 min) — end: `10-feature-implemented`
