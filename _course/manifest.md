@@ -112,6 +112,7 @@ Tags `00`–`06` are built in order during preparation. Tags `07`–`11` come fr
 - **The feature: winner selection.** On the admin scoring summary page, the admin selects one team as the event's winner. The event page then shows a badge on that team's row. The admin can return to the summary at any time and select a different winner. Scope limits: no tie handling, no incomplete-scoring warning, no podium, no reveal step. Stored on its own field; it does not change the event `status` (the missing status transition stays a documented limitation).
 
 - **Run sheet structure:** tour segments (tags `00`–`06`) have no prompt/response cycle: each stop has only a description, what to show, what to point out, why/what it prevents/what to customize, and the fallback tag. The prompt, expected-output report, timing and `⏩ If slow` cycle appears only in the feature cycle (from `07`). Every live feature step has a fallback line: show the saved prompt and the real report from the run sheet, then `git checkout` the next tag. Hook stops open `.git/update-docs.log` (real entries: skipped docs for spec/E2E/plan commits, `3f100f6` recursion-guard skip, `59fc870` docs update). Timings are the brief's defaults until revised. Run sheet is filled step by step from the instructor's rehearsal prompts and reports; progress is tracked in the sheet itself (status marker per step).
+- **Run sheet: no explore step (dropped):** the brief's "Explore with `/docs`" step was removed from the feature cycle. It had no commit, tag or output feeding the next step, and `/product` already reads `docs/` first, which is pointed out in 4.1. Feature steps are 4.1 `/product` through 4.9 `/qa` final run.
 - **Tag moves (step 10 prep):** `10-feature-implemented` moved from `7c55d17` to `3f100f6`; `09-feature-plan-reviewed` moved from `a30506f` to `cf25dd8`.
 
 - **Known limitations of the existing app are documented, not fixed:** the missing event-status transition (nothing moves an event out of `draft`) and the missing role check on the criteria write routes.
@@ -139,6 +140,6 @@ Order of work. One at a time.
 7. [x] Hook + `update-docs.sh` (`05-hook`)
 8. [x] Test baseline (`06-test-baseline`)
 9. [x] Rehearsal of the feature + tags `07`–`11`
-10. [ ] Run sheet — in progress: skeleton written (`run-sheet.md`). Feature steps 4.1–4.10 await prompt + report from rehearsal (each step has a `Status:` marker; `TODO(rehearsal)` = not yet filled)
+10. [ ] Run sheet — in progress: skeleton written (`run-sheet.md`). Feature steps 4.1–4.9 await prompt + report from rehearsal (each step has a `Status:` marker; `TODO(rehearsal)` = not yet filled)
 11. [ ] Student handout
 12. [ ] Slides (intro, transitions, recap)

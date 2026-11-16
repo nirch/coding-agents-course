@@ -48,11 +48,11 @@ Run the whole demo on `live`. Jumping to a tag is then a reset of this branch, n
 | `04-subagents` | `plan-reviewer`, `code-reviewer` | 2.4 |
 | `05-hook` | hook + `update-docs.sh` (older script, before the PATH fix) | 2.5 |
 | `06-test-baseline` | Jest, Supertest, Playwright, test DB | 2.6, start of Part 4 |
-| `07-feature-spec` | spec written | 4.2 |
-| `08-feature-e2e-tests` | failing E2E tests | 4.3 |
-| `09-feature-plan-reviewed` | plan reviewed and revised (includes the `code-reviewer` rewrite) | 4.5 |
-| `10-feature-implemented` | implementation + tests + docs follow-up, before review fixes | 4.7 |
-| `11-feature-done` | review fixes, tests pass, test report | 4.10 |
+| `07-feature-spec` | spec written | 4.1 |
+| `08-feature-e2e-tests` | failing E2E tests | 4.2 |
+| `09-feature-plan-reviewed` | plan reviewed and revised (includes the `code-reviewer` rewrite) | 4.4 |
+| `10-feature-implemented` | implementation + tests + docs follow-up, before review fixes | 4.6 |
+| `11-feature-done` | review fixes, tests pass, test report | 4.9 |
 
 Commit `7c55d17` (review fixes) has no tag. It sits between `10` and `11`.
 
@@ -190,16 +190,7 @@ git reset --hard 06-test-baseline && git clean -fd
 
 **Hook log:** keep `tail -f .git/update-docs.log` open. Commits in this part show two kinds of result: *no doc change* (spec, E2E tests, plan, review fixes, test report) and *docs updated* (the implementation commit).
 
-### 4.1 Explore with `/docs` (5 min) — start: `06-test-baseline`
-
-Status: TODO(rehearsal)
-
-- **Prompt:** `TODO(rehearsal)`
-- **Expected output:** `TODO(rehearsal)`
-- **⏩ If slow:** show the prompt and report above, then stay on `06-test-baseline` (nothing is committed in this step).
-- **Point out:** the explore agent reads `/docs` first and goes straight to the relevant code. Optional (cut if short on time): repeat the prompt at `00-baseline` to contrast.
-
-### 4.2 `/product` writes the spec (7 min) — end: `07-feature-spec`
+### 4.1 `/product` writes the spec (7 min) — start: `06-test-baseline`, end: `07-feature-spec`
 
 Status: TODO(rehearsal)
 
@@ -207,9 +198,9 @@ Status: TODO(rehearsal)
 - **Expected output:** `TODO(rehearsal)` (spec file `specs/features/<timestamp>-winner-selection.md` with user stories, acceptance criteria, UI contract)
 - **Commit, then show the hook log:** `no doc changes`. Real rehearsal entry for `83bd416`: the commit only adds a feature spec, no code or behavior, so no docs are affected.
 - **⏩ If slow:** show the prompt and report above, then `git reset --hard 07-feature-spec && git clean -fd`
-- **Point out:** the UI contract (routes and roles, visible labels, key states, test data) is what lets `/qa` write tests before the pages exist. Read the acceptance criteria out loud.
+- **Point out:** the UI contract (routes and roles, visible labels, key states, test data) is what lets `/qa` write tests before the pages exist. Read the acceptance criteria out loud. Also point out what `/product` read first: the docs (`docs/flows/*.md`, `docs/design-brief.md`), not a crawl of the code. This is the payoff of the `02-docs` step.
 
-### 4.3 `/qa` writes the E2E tests (8 min) — end: `08-feature-e2e-tests`
+### 4.2 `/qa` writes the E2E tests (8 min) — end: `08-feature-e2e-tests`
 
 Status: TODO(rehearsal)
 
@@ -219,16 +210,16 @@ Status: TODO(rehearsal)
 - **⏩ If slow:** show the prompt and report above, then `git reset --hard 08-feature-e2e-tests && git clean -fd`
 - **Point out:** shift-left. Tests fail now, and `/qa` checks that they fail for the right reason (missing feature, not a typo). Role/label locators only.
 
-### 4.4 `/dev` writes the plan (8 min) — no tag
+### 4.3 `/dev` writes the plan (8 min) — no tag
 
 Status: TODO(rehearsal)
 
 - **Prompt:** `TODO(rehearsal)`
 - **Expected output:** `TODO(rehearsal)` (plan file `specs/features/<timestamp>-winner-selection.plan.md`)
-- **⏩ If slow:** show the prompt and report above, then continue to 4.5 with the plan from `09-feature-plan-reviewed` (`git reset --hard 09-feature-plan-reviewed && git clean -fd`) and skip the review run.
+- **⏩ If slow:** show the prompt and report above, then continue to 4.4 with the plan from `09-feature-plan-reviewed` (`git reset --hard 09-feature-plan-reviewed && git clean -fd`) and skip the review run.
 - **Point out:** the plan is a separate file next to the spec, so the review has something concrete to check.
 
-### 4.5 `plan-reviewer`, then `/dev` revises (7 min) — end: `09-feature-plan-reviewed`
+### 4.4 `plan-reviewer`, then `/dev` revises (7 min) — end: `09-feature-plan-reviewed`
 
 Status: TODO(rehearsal)
 
@@ -238,16 +229,16 @@ Status: TODO(rehearsal)
 - **⏩ If slow:** show the prompt and report above, then `git reset --hard 09-feature-plan-reviewed && git clean -fd`
 - **Point out:** a second pair of eyes before any code is written; the verdict is advice, and the human decides.
 
-### 4.6 `/dev` implements and tests (10 min) — before `10-feature-implemented`
+### 4.5 `/dev` implements and tests (10 min) — before `10-feature-implemented`
 
 Status: TODO(rehearsal)
 
 - **Prompt:** `TODO(rehearsal)`
 - **Expected output:** `TODO(rehearsal)` (migration, model, service, route, UI badge and selection; Jest and Supertest tests; changes left uncommitted)
-- **⏩ If slow:** show the prompt and report above, then `git reset --hard 10-feature-implemented && git clean -fd` and carry on from 4.7 (skip the commit).
+- **⏩ If slow:** show the prompt and report above, then `git reset --hard 10-feature-implemented && git clean -fd` and carry on from 4.6 (skip the commit).
 - **Point out:** unit tests (Jest) and integration tests (Supertest) cover the new and changed code only. `dev` leaves changes uncommitted on purpose.
 
-### 4.7 Commit, then the hook updates the docs (6 min) — end: `10-feature-implemented`
+### 4.6 Commit, then the hook updates the docs (6 min) — end: `10-feature-implemented`
 
 Status: TODO(rehearsal)
 
@@ -260,18 +251,18 @@ Status: TODO(rehearsal)
   - Possible `git maintenance ... unknown option 'detach'` noise (see playbook).
 - **Show:** `git show --stat HEAD` and the diff of the docs follow-up commit; the new flow doc is added to `docs/README.md`.
 - **⏩ If slow (hook takes long):** show the log excerpt above and the docs commit diff, then `git reset --hard 10-feature-implemented && git clean -fd`
-- **Point out:** contrast with 4.2, 4.3 and 4.5, where the same hook decided *no change*. The hook prefers updating existing docs to creating new ones, and here it created a new flow doc.
+- **Point out:** contrast with 4.1, 4.2 and 4.4, where the same hook decided *no change*. The hook prefers updating existing docs to creating new ones, and here it created a new flow doc.
 
-### 4.8 `code-reviewer` (8 min) — no tag
+### 4.7 `code-reviewer` (8 min) — no tag
 
 Status: TODO(rehearsal)
 
 - **Prompt:** `TODO(rehearsal)`
 - **Expected output:** `TODO(rehearsal)` (first line `Reviewed: ...`, findings grouped Critical / Major / Minor, plan-alignment note, test-coverage note)
-- **⏩ If slow:** show the prompt and report above, then continue to 4.9 using the fix state.
+- **⏩ If slow:** show the prompt and report above, then continue to 4.8 using the fix state.
 - **Point out:** the reviewer reads the committed diff, not the working tree. It skips hook commits (`docs: update for ...`) when asked for `last commit`.
 
-### 4.9 `/dev` fixes the findings, separate commit (5 min) — no tag (commit `7c55d17`)
+### 4.8 `/dev` fixes the findings, separate commit (5 min) — no tag (commit `7c55d17`)
 
 Status: TODO(rehearsal)
 
@@ -281,7 +272,7 @@ Status: TODO(rehearsal)
 - **⏩ If slow:** show the prompt and report above, then `git reset --hard 7c55d17 && git clean -fd` (no tag exists for this commit).
 - **Point out:** fixes in their own commit keep the review visible in history.
 
-### 4.10 `/qa` runs all tests, final commit (6 min) — end: `11-feature-done`
+### 4.9 `/qa` runs all tests, final commit (6 min) — end: `11-feature-done`
 
 Status: TODO(rehearsal)
 
