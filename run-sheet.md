@@ -258,12 +258,24 @@ Status: done
 
 ### 4.4 `plan-reviewer`, then `/dev` revises (7 min) — end: `09-feature-plan-reviewed`
 
-Status: TODO(rehearsal)
+Status: done
 
-- **Prompt:** `TODO(rehearsal)`
-- **Expected output:** `TODO(rehearsal)` (`Verdict: approve | revise` plus numbered issues: plan section, problem, violated reference)
+- **Model:** still on Opus, same session as 4.3. Switch back to Sonnet only after this step, before 4.5.
+- **Prompt 1 (review):**
+
+```
+run the plan-reviewer on the plan
+```
+
+- **Prompt 2 (revise, after reading the verdict):**
+
+```
+yes, apply all six do not re-run the reviewer
+```
+
+- **Expected output:** the `plan-reviewer` runs as a subagent and returns `Verdict: revise` with numbered issues (plan section, problem, violated reference) and notes. Claude relays them and proposes six revisions. After the second prompt `/dev` edits the plan file only and does not re-run the reviewer. Full session and both reports: [`rehearsal/4.4-plan-review.md`](rehearsal/4.4-plan-review.md).
 - **Commit, then show the hook log:** `no doc changes`. Real rehearsal entry for the plan commit `a30506f`: Claude notes the plan adds a column, an endpoint and a badge, and that docs will need updating once the code lands. No edit yet.
-- **⏩ If slow:** show the prompt and report above, then `git reset --hard 09-feature-plan-reviewed && git clean -fd`
+- **⏩ If slow:** show the prompts above and the reports in the transcript, then `git reset --hard 09-feature-plan-reviewed && git clean -fd`
 - **Point out:** a second pair of eyes before any code is written; the verdict is advice, and the human decides.
 
 ### 4.5 `/dev` implements and tests (10 min) — before `10-feature-implemented`
