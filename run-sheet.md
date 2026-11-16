@@ -334,12 +334,23 @@ Status: done
 
 ### 4.8 `/dev` fixes the findings, separate commit (5 min) — no tag (commit `7c55d17`)
 
-Status: TODO(rehearsal)
+Status: done
 
-- **Prompt:** `TODO(rehearsal)`
-- **Expected output:** `TODO(rehearsal)`
+- **Prompt:** same session as 4.7, so Claude already has the review in context. No skill call needed.
+
+```
+yes, fix the two Major items
+```
+
+- **Expected output:** Claude fixes only the two Major findings (re-indents the JSX block in `TeamSummaryRow.jsx`, replaces the invalid mock UUID in the unit test), runs lint and the affected unit test, and leaves everything uncommitted. It offers to commit; per `CLAUDE.md` the fixes go in their own commit. Then ask for a commit message and commit by hand:
+
+```
+give me a short commit message (I will commit)
+```
+
+  Rehearsal message: `Fix review findings: indent TeamSummaryRow, use valid UUID in test`. In rehearsal there was also an optional side question (whether the `TeamSummaryRow.jsx` change was whitespace only); it is in the transcript. Full session: [`rehearsal/4.8-dev-fixes.md`](rehearsal/4.8-dev-fixes.md).
 - **Commit, then show the hook log:** `no doc changes` (real entry for `7c55d17`: only a JSX re-indent and a test fixture UUID changed).
-- **⏩ If slow:** show the prompt and report above, then `git reset --hard 7c55d17 && git clean -fd` (no tag exists for this commit).
+- **⏩ If slow:** show the prompts above and the report in the transcript, then `git reset --hard 7c55d17 && git clean -fd` (no tag exists for this commit).
 - **Point out:** fixes in their own commit keep the review visible in history.
 
 ### 4.9 `/qa` runs all tests, final commit (6 min) — end: `11-feature-done`
