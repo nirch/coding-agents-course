@@ -192,10 +192,36 @@ git reset --hard 06-test-baseline && git clean -fd
 
 ### 4.1 `/product` writes the spec (7 min) — start: `06-test-baseline`, end: `07-feature-spec`
 
-Status: TODO(rehearsal)
+Status: done
 
-- **Prompt:** `TODO(rehearsal)`
-- **Expected output:** `TODO(rehearsal)` (spec file `specs/features/<timestamp>-winner-selection.md` with user stories, acceptance criteria, UI contract)
+- **Prompt:**
+
+```
+/product Winner selection. On the admin scoring summary page, the admin can select one team as the event's winner. The event page then shows a "Winner" badge on that team's row. The admin can return to the summary at any time and select a different winner; there is only ever one winner per event. Keep it minimal: no tie handling, no incomplete-scoring warning, no podium, no reveal step, and no change to the event status.
+```
+
+- **Expected output:** `/product` first reads `docs/` and the summary page code (no crawl), then writes `specs/features/20261115-1728-winner-selection.md` (summary, user stories, acceptance criteria, UI contract, out of scope, open questions) and does not commit. Full session (prompt, steps, all three turns): [`rehearsal/4.1-product.md`](rehearsal/4.1-product.md). Real report of the first run (about 1 min):
+
+  > The spec is written at `specs/features/20261115-1728-winner-selection.md`. I wrote no code and didn't commit.
+  >
+  > Nothing blocked the spec, so I didn't stop to ask. The summary page and event page are clear in the code, and your scope cuts settled the rest. The open questions below are all decisions I defaulted.
+  >
+  > **Open questions (each has a default in the spec):**
+  > 1. **Judges and the badge:** Judges see the "Winner" badge on the event page, read-only. Hiding it from judges would be a reveal feature, which you ruled out.
+  > 2. **Clearing the winner:** There is no "remove winner" action. You said only "select a different winner".
+  > 3. **Teams with no scores:** A team with no scores can be selected, as long as its row is visible. The summary only lists teams once at least one team has scores. In the empty state there is nothing to select, and I recorded that as a consequence of the existing page, not something to fix.
+  > 4. **Badge style:** It reuses the accent-subtle pill used for "Scored", and the text is exactly "Winner".
+  > 5. **Error copy:** "Couldn't select winner. Try again." I followed the design brief's tone. E2E tests will assert this text, so change it now if you want different wording.
+  >
+  > **Choices in the UI contract:**
+  > - Each non-winner summary row gets a "Select as Winner" control, with the accessible name "Select <team name> as winner". The current winner's row shows the badge instead of the control.
+  > - There is no confirmation dialog, since the action is reversible.
+  > - If the winning team is removed, the event simply has no winner (AC12). Teams can still be removed because events never leave `draft`.
+  > - The API cases (403 for a judge, 401 unauthenticated, 404 for an unknown team or one from another event) are covered by AC8 and AC9.
+  >
+  > Next step is `/dev` for the plan, or `/qa` for test-first E2E tests.
+
+  **The tagged spec differs from this report.** In rehearsal the instructor then answered the five questions and asked for a confirmation dialog when the picked team is not the top scorer (AC15–AC18, "Select <team name> as winner?"), and approved two more defaults (dialog wording, rounding). The `07-feature-spec` file is the final result of those follow-up turns, so it has 18 acceptance criteria and a dialog. Live: either answer the open questions and add the dialog the same way, or tell students the file at the tag is the reviewed version.
 - **Commit, then show the hook log:** `no doc changes`. Real rehearsal entry for `83bd416`: the commit only adds a feature spec, no code or behavior, so no docs are affected.
 - **⏩ If slow:** show the prompt and report above, then `git reset --hard 07-feature-spec && git clean -fd`
 - **Point out:** the UI contract (routes and roles, visible labels, key states, test data) is what lets `/qa` write tests before the pages exist. Read the acceptance criteria out loud. Also point out what `/product` read first: the docs (`docs/flows/*.md`, `docs/design-brief.md`), not a crawl of the code. This is the payoff of the `02-docs` step.
