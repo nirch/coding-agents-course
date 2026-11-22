@@ -1,16 +1,33 @@
 # Run Sheet – Demo Day Agentic SDLC (Session 3)
 
-Instructor script for the 180-minute live demo. Taught in Hebrew, this sheet is in English. Taught from the terminal, in `demo-day-sdlc/`.
+Instructor script for the 180-minute live-demo session. Taught in Hebrew, this sheet is in English. Taught from the terminal, in `demo-day-sdlc/`.
 
-> **Status: in progress.** Part 4 is filled from real rehearsal runs (prompts, transcripts, hook-log entries). Parts 1–3 and 5 are drafted from the repo. Timings are the brief's defaults.
+> **Status: in progress.** Part 4 is filled from real rehearsal runs (prompts, transcripts, hook-log entries). Parts 1–3 and 5–7 are drafted from the repo. Timings are per part only (see the table); the 50-minute feature part is tight for nine steps, so expect to use the `⏩ If slow` fallbacks.
 > Names, tags and paths follow `_course/manifest.md`.
 
 **How to read a step**
 - Tour stops (Part 2): where it is on `main`, commits that added it (GitHub links), what to show, what to point out, what it prevents. No prompts, no checkouts.
-- Feature steps (Part 4): timing, exact prompt, expected output (with a link to the rehearsal transcript), `⏩ If slow`, what to point out.
+- Feature steps (Part 4): exact prompt, expected output (with a link to the rehearsal transcript), `⏩ If slow`, what to point out.
 - `Status:` marker on each step: `TODO(rehearsal)` until filled, then `done`.
 
 **Branches.** Parts 1–3 (start, tour) run on `main`, which holds the whole infrastructure (tags `00`–`06`, the hook PATH fix and the final `code-reviewer` text) and none of the feature. Part 4 runs on a `live` branch created from `main` at the break. Never commit on `main` and never reset it.
+
+---
+
+## Timing
+
+| # | Part | Min |
+|---|---|---|
+| 1 | The starting point and goal | 20 |
+| 2 | Infrastructure tour | 30 |
+| 3 | Break (create `live`) | 10 |
+| 4 | The feature, full cycle | 50 |
+| 5 | Break | 10 |
+| 6 | "Now you" practice | 45 |
+| 7 | Recap and handout | 15 |
+| | **Total** | **180** |
+
+Only the parts are timed, not the steps inside them. Overview of the whole session: [`README.md`](README.md).
 
 ---
 
@@ -83,7 +100,7 @@ Stop any dev servers first. A jump doesn't clear `.git/update-docs.log`; it is n
 
 ---
 
-## 1. The starting point (10 min) — on `main`
+## 1. The starting point and goal (20 min) — on `main`
 
 Status: TODO(rehearsal)
 
@@ -92,15 +109,16 @@ Status: TODO(rehearsal)
   - The running app (admin login, create an event, scoring summary page). The additions in this course are an overlay and do not change the application code, so the app on `main` is the original app.
   - The original repo, without checking anything out: `git ls-tree --name-only 00-baseline`. It lists only `client/`, `server/`, `.env.example` and `.gitignore`: no CLAUDE.md, no `docs/`, no skills, no tests.
 - **Point out:** this is a real, existing project, not a scaffold. Everything we add next is an overlay that students can copy to their own repo.
+- **State the goal:** add an agentic SDLC to an existing project, then run a full feature through it. Say what students do in the practice part and what they leave with (the handout).
 - **Fallback:** none needed.
 
 ---
 
-## 2. Infrastructure tour (75 min, prebuilt, on `main`)
+## 2. Infrastructure tour (30 min, prebuilt, on `main`)
 
 Stay on `main`. Each stop: open the files as they are on `main`, explain why each instruction exists, what it prevents, and what to customize. No prompts and no checkouts in this part. The **Added in** links go to the commits on GitHub; open one if you want to show the exact diff. Don't commit anything on `main`.
 
-### 2.1 CLAUDE.md (10 min)
+### 2.1 CLAUDE.md
 
 Status: TODO(rehearsal)
 
@@ -116,7 +134,7 @@ Status: TODO(rehearsal)
   - Students change the `## Stack` and `## Commands` sections (`CUSTOMIZE` comments).
 - **Prevents:** wrong-library suggestions, `import` in a CommonJS server, running commands from the wrong folder.
 
-### 2.2 `/docs` (15 min)
+### 2.2 `/docs`
 
 Status: TODO(rehearsal)
 
@@ -130,7 +148,7 @@ Status: TODO(rehearsal)
   - CLAUDE.md and the `dev` skill reference these docs.
 - **Prevents:** agents re-exploring the whole codebase every time, and guessing at flows.
 
-### 2.3 Skills (20 min)
+### 2.3 Skills
 
 Status: TODO(rehearsal)
 
@@ -143,7 +161,7 @@ Status: TODO(rehearsal)
   - `dev`: plan file `<timestamp>-<name>.plan.md`, then implementation, unit tests (Jest) and integration tests (Supertest). Ends with "leave changes uncommitted".
 - **Customize:** the framework names live in CLAUDE.md, so the skills stay framework-agnostic.
 
-### 2.4 Subagents (10 min)
+### 2.4 Subagents
 
 Status: TODO(rehearsal)
 
@@ -157,7 +175,7 @@ Status: TODO(rehearsal)
   - `code-reviewer` takes a target: `pr <number>`, `commit <sha>`, `commit <name>` or `last commit` (skips `docs:` commits), and starts its report with what it reviewed. You use it in 4.7.
   - The human invokes them explicitly; the `dev` skill does not call them.
 
-### 2.5 Hook (15 min)
+### 2.5 Hook
 
 Status: TODO(rehearsal)
 
@@ -174,7 +192,7 @@ Status: TODO(rehearsal)
   - Output is a separate commit `docs: update for <short-sha>`.
 - **Note:** the hook runs for real in 4.1–4.9 on `live`. Don't make a commit on `main` to show it.
 
-### 2.6 Test baseline (5 min)
+### 2.6 Test baseline
 
 Status: TODO(rehearsal)
 
@@ -191,6 +209,8 @@ Status: TODO(rehearsal)
 
 ## 3. Break (10 min)
 
+Before the feature.
+
 - Stop any running dev servers (ports 3000 and 5173 must be free for E2E).
 - Create the live branch from `main` and stay on it for Part 4:
 
@@ -202,13 +222,13 @@ git switch -C live main
 
 ---
 
-## 4. The feature, full cycle (70 min, live)
+## 4. The feature, full cycle (50 min, live)
 
 **Feature:** winner selection. On the admin scoring summary page the admin selects one team as the event's winner. The event page shows a badge on that team's row. The admin can return to the summary and pick another team. Out of scope: ties, incomplete-scoring warning, podium, reveal step. Stored on its own field; event `status` is unchanged.
 
 **Hook log:** keep `tail -f .git/update-docs.log` open. Commits in this part show two kinds of result: *no doc change* (spec, E2E tests, plan, review fixes, test report) and *docs updated* (the implementation commit).
 
-### 4.1 `/product` writes the spec (7 min) — start: `main` (on `live`), end: `07-feature-spec`
+### 4.1 `/product` writes the spec — start: `main` (on `live`), end: `07-feature-spec`
 
 Status: done
 
@@ -244,7 +264,7 @@ Status: done
 - **⏩ If slow:** show the prompt and report above, then `git reset --hard 07-feature-spec && git clean -fd`
 - **Point out:** the UI contract (routes and roles, visible labels, key states, test data) is what lets `/qa` write tests before the pages exist. Read the acceptance criteria out loud. Also point out what `/product` read first: the docs (`docs/flows/*.md`, `docs/design-brief.md`), not a crawl of the code. This is the payoff of the `02-docs` step.
 
-### 4.2 `/qa` writes the E2E tests (8 min) — end: `08-feature-e2e-tests`
+### 4.2 `/qa` writes the E2E tests — end: `08-feature-e2e-tests`
 
 Status: done
 
@@ -259,7 +279,7 @@ Status: done
 - **⏩ If slow:** show the prompt above and the report in the transcript, then `git reset --hard 08-feature-e2e-tests && git clean -fd`
 - **Point out:** shift-left. Tests fail now, and `/qa` checks that they fail for the right reason (missing feature, not a typo). Role/label locators only.
 
-### 4.3 `/dev` writes the plan (8 min) — no tag
+### 4.3 `/dev` writes the plan — no tag
 
 Status: done
 
@@ -274,7 +294,7 @@ Status: done
 - **⏩ If slow:** show the prompt above and the report in the transcript, then continue to 4.4 with the plan from `09-feature-plan-reviewed` (`git reset --hard 09-feature-plan-reviewed && git clean -fd`) and skip the review run.
 - **Point out:** the plan is a separate file next to the spec, so the review has something concrete to check.
 
-### 4.4 `plan-reviewer`, then `/dev` revises (7 min) — end: `09-feature-plan-reviewed`
+### 4.4 `plan-reviewer`, then `/dev` revises — end: `09-feature-plan-reviewed`
 
 Status: done
 
@@ -296,7 +316,7 @@ yes, apply all six do not re-run the reviewer
 - **⏩ If slow:** show the prompts above and the reports in the transcript, then `git reset --hard 09-feature-plan-reviewed && git clean -fd`
 - **Point out:** a second pair of eyes before any code is written; the verdict is advice, and the human decides.
 
-### 4.5 `/dev` implements and tests (10 min) — before `10-feature-implemented`
+### 4.5 `/dev` implements and tests — before `10-feature-implemented`
 
 Status: done
 
@@ -316,7 +336,7 @@ Status: done
 - **⏩ If slow:** show the prompt above and the report in the transcript, then `git reset --hard 10-feature-implemented && git clean -fd` and carry on from 4.6 (skip the commit).
 - **Point out:** unit tests (Jest) and integration tests (Supertest) cover the new and changed code only. `dev` leaves changes uncommitted on purpose.
 
-### 4.6 Commit, then the hook updates the docs (6 min) — end: `10-feature-implemented`
+### 4.6 Commit, then the hook updates the docs — end: `10-feature-implemented`
 
 Status: done
 
@@ -336,7 +356,7 @@ winner selection implementation
 - **⏩ If slow (hook takes long):** show the log excerpt above and the docs commit diff, then `git reset --hard 10-feature-implemented && git clean -fd`
 - **Point out:** contrast with 4.1, 4.2 and 4.4, where the same hook decided *no change*. The hook prefers updating existing docs to creating new ones, and here it created a new flow doc.
 
-### 4.7 `code-reviewer` (8 min) — no tag
+### 4.7 `code-reviewer` — no tag
 
 Status: done
 
@@ -350,7 +370,7 @@ Status: done
 - **⏩ If slow:** show the prompt above and the reports in the transcript, then continue to 4.8 using the fix state.
 - **Point out:** the reviewer reads the committed diff, not the working tree. It skips hook commits (`docs: update for ...`) when asked for `last commit`.
 
-### 4.8 `/dev` fixes the findings, separate commit (5 min) — no tag (commit `7c55d17`)
+### 4.8 `/dev` fixes the findings, separate commit — no tag (commit `7c55d17`)
 
 Status: done
 
@@ -371,7 +391,7 @@ give me a short commit message (I will commit)
 - **⏩ If slow:** show the prompts above and the report in the transcript, then `git reset --hard 7c55d17 && git clean -fd` (no tag exists for this commit).
 - **Point out:** fixes in their own commit keep the review visible in history.
 
-### 4.9 `/qa` runs all tests, final commit (6 min) — end: `11-feature-done`
+### 4.9 `/qa` runs all tests, final commit — end: `11-feature-done`
 
 Status: done
 
@@ -388,10 +408,29 @@ Status: done
 
 ---
 
-## 5. Recap (15–20 min)
+## 5. Break (10 min)
+
+- Nothing to set up. Tell students to fork the repo and run steps 1–4 of "Before you start" in `PRACTICE.md` (fork, hooks path, run the app, test DB) so practice starts on a working baseline.
+
+---
+
+## 6. "Now you" practice (45 min)
+
+Status: TODO(rehearsal)
+
+- **Material:** [`PRACTICE.md`](demo-day-sdlc/PRACTICE.md) (feature: export an event's scores as CSV). Give students the handout ([`HANDOUT.md`](demo-day-sdlc/HANDOUT.md)) now: it has the per-step prompts that the practice brief leaves out.
+- **Format:** individual or pairs, student's choice. Each student runs the nine-step cycle on their own fork, branched from `main`.
+- **Instructor role:** circulate; do not drive. Help with setup problems (hooks path, test DB, ports, `claude` on the PATH) first.
+- **Check:** do they judge what each step produces and catch what the agents miss (review findings, assertions that change)? The client-side auth catch of downloading a file (JWT in `localStorage`) is deliberate and not in the brief; let them find it.
+- **Expectation:** not everyone finishes the nine steps. The goal is running the cycle, not the feature.
+- **Fallback:** none needed.
+
+---
+
+## 7. Recap and handout (15 min)
 
 Status: TODO(rehearsal)
 
 - Map each step of the demo back to the session 1–2 topics. Use the slides in `slides/recap.md`.
-- Hand out the adoption kit and the student handout (`HANDOUT.md`, in the demo repo on `main`, linked from its `README.md`).
+- Point students to the adoption kit and the handout (`HANDOUT.md`, in the demo repo on `main`, linked from its `README.md`), and to `PRACTICE.md` to finish at home.
 - **Fallback:** none needed; no live step.
