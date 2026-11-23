@@ -26,9 +26,11 @@ The manifest is the current truth. Where its "Decisions made" section or placeho
 
 ```
 _course/            brief.md, manifest.md, discovery-report.md
-demo-day-sdlc/      working copy of the existing project (separate git repo, gitignored here; also holds the student README.md and HANDOUT.md)
+demo-day-sdlc/      working copy of the existing project (separate git repo, gitignored here; also holds the student README.md, HANDOUT.md and PRACTICE.md)
+README.md           instructor overview of the session
 run-sheet.md
-slides/             intro.md, transitions.md, recap.md
+rehearsal/          transcripts of the real rehearsal run (steps 4.1-4.9)
+slides/             intro.md, transitions.md, recap.md (+ PDFs)
 ```
 
 ## Working in `demo-day-sdlc/`
