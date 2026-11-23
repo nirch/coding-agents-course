@@ -4,7 +4,7 @@ theme: default
 paginate: true
 ---
 
-# 1. The starting point
+# 1. The starting point and goal
 
 Demo Day as it is today.
 
@@ -64,9 +64,11 @@ One smoke test per level.
 
 10 minutes
 
+Next: the feature, live
+
 ---
 
-# 4. The feature, live
+# 3. The feature, live
 
 **Winner selection**
 
@@ -87,6 +89,23 @@ The admin picks a winner on the scoring summary. The event page shows a badge.
 9. `/qa` → full run
 
 Tags `07` → `11`
+
+---
+
+# Break
+
+10 minutes
+
+Fork the repo and set up for practice (`PRACTICE.md`, steps 1–4)
+
+---
+
+# 4. Now you
+
+**Export an event's scores as CSV**
+
+Run the nine-step cycle on your own fork.
+Individual or pairs. Handout in hand.
 
 ---
 

@@ -58,11 +58,15 @@ A judging platform for Full-Stack bootcamp demo days.
 
 # Today's plan
 
-1. The starting point
-2. Infrastructure tour (prebuilt)
-3. Break
-4. One feature, full cycle, live
-5. Recap
+| | Part | Min |
+|---|---|---|
+| 1 | Starting point and goal | 20 |
+| 2 | Infrastructure tour | 30 |
+| | *Break* | 10 |
+| 3 | Feature, full cycle, live | 50 |
+| | *Break* | 10 |
+| 4 | Now you: practice | 45 |
+| 5 | Recap and handout | 15 |
 
 ---
 
@@ -71,4 +75,5 @@ A judging platform for Full-Stack bootcamp demo days.
 - We **review** the overlay, we don't build it live
 - The feature cycle is live: it can go wrong
 - Checkpoint tags `00` → `11` are our safety net
-- You leave with a kit to copy into your own repo
+- Then **you** run the cycle on your own fork
+- You leave with a kit and handout to copy into your own repo

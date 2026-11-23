@@ -56,6 +56,8 @@ Without touching the app code:
 
 # Take it with you
 
+- Handout: `HANDOUT.md`, the steps and prompts
+- Practice: finish `PRACTICE.md` at home if you didn't in class
 - Kit and worked example: `github.com/nirch/demo-day-sdlc` (`main`)
 - Start with `README.md` and `HANDOUT.md`
 
