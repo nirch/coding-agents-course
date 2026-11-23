@@ -27,7 +27,7 @@ Only the parts are timed, not the steps inside them. The feature part is tight f
 **This repo**
 
 - [`run-sheet.md`](run-sheet.md): the instructor script. Pre-flight checklist, tag map, recovery playbook, then every part with prompts, expected output and fallbacks.
-- [`slides/`](slides/): Marp markdown (each with a PDF): [`intro`](slides/intro.md), [`transitions`](slides/transitions.md), [`recap`](slides/recap.md).
+- [`slides/`](slides/): Marp markdown (each with a PDF): [`intro`](slides/intro.md), [`transitions`](slides/transitions.md), [`recap`](slides/recap.md). Combined editable deck with speaker notes: [`session-3.pptx`](slides/session-3.pptx), built by `slides/build-pptx.mjs`.
 - [`rehearsal/`](rehearsal/): transcripts of the real rehearsal run for each feature step (4.1–4.9), linked from the run sheet.
 - [`_course/manifest.md`](_course/manifest.md): canonical names, paths, tags and decisions. The source of truth.
 - [`_course/brief.md`](_course/brief.md) and [`_course/discovery-report.md`](_course/discovery-report.md): the project brief and the analysis of the original Demo Day codebase.

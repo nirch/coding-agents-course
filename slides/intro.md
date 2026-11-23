@@ -33,6 +33,10 @@ An agent dropped into an existing codebase, with no structure, will:
 Don't change the app.
 **Add an overlay** the agent works inside.
 
+<!--
+The overlay is files only. The application code stays untouched, so students can copy the overlay into their own repo.
+-->
+
 ---
 
 # The overlay
@@ -45,6 +49,10 @@ Don't change the app.
 | Subagents: `plan-reviewer`, `code-reviewer` | Independent review |
 | Git hook | Keeps docs current |
 
+<!--
+Preview only. Each row gets its own stop in the infrastructure tour (part 2).
+-->
+
 ---
 
 # The project: Demo Day
@@ -53,6 +61,10 @@ A judging platform for Full-Stack bootcamp demo days.
 
 - React (Vite) · Node.js + Express · PostgreSQL + Sequelize
 - Existing app. No tests, no `CLAUDE.md`, no docs.
+
+<!--
+Point out: this is a real, existing project, not a scaffold.
+-->
 
 ---
 
@@ -77,3 +89,7 @@ A judging platform for Full-Stack bootcamp demo days.
 - Checkpoint tags `00` → `11` are our safety net
 - Then **you** run the cycle on your own fork
 - You leave with a kit and handout to copy into your own repo
+
+<!--
+If the live demo goes wrong, use the "If slow" fallback in the run sheet: reset to the next checkpoint tag and carry on.
+-->

@@ -25,6 +25,12 @@ Without touching the app code:
 | Post-commit docs update | Hooks |
 | Spec → tests → plan → code → review | Agentic SDLC |
 
+<!--
+Run sheet, part 7: https://github.com/nirch/coding-agents-course/blob/master/run-sheet.md#7-recap-and-handout-15-min
+
+Map each step of the demo back to the session 1–2 topics.
+-->
+
 ---
 
 # Why each piece exists
@@ -51,6 +57,10 @@ Without touching the app code:
 - Re-bootstrap `docs/` for your codebase
 - Adjust skills to your test frameworks and commands
 - Run `git config core.hooksPath .githooks`
+
+<!--
+Git hooks are not versioned, so every clone needs the hooksPath command.
+-->
 
 ---
 
